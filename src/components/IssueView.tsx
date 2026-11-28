@@ -3,6 +3,7 @@ import type { Issue } from '../lib/types';
 import { adjacent, getLoadedIssue, loadIssue, formatDate } from '../lib/data';
 import { linkProps } from '../lib/router';
 import { Inline } from '../lib/inline';
+import { NAV_LABELS, T } from '../lib/i18n';
 import { IssueHero } from './IssueHero';
 import { WordCard } from './WordCard';
 
@@ -45,14 +46,19 @@ export function IssueView({ date, isLatest }: { date: string; isLatest: boolean 
     return (
       <div className="reading">
         <div className="page-head">
-          <h1 className="page-title">未找到该期</h1>
+          <h1 className="page-title">
+            <T zh="未找到该期" en="Issue not found" />
+          </h1>
           <p className="page-lede">
-            没有 {formatDate(date)} 这一期的数据，可能尚未生成或已被移除。
+            <T
+              zh={`没有 ${formatDate(date)} 这一期的数据，可能尚未生成或已被移除。`}
+              en={`No data for ${formatDate(date)}; it may not have been generated yet or was removed.`}
+            />
           </p>
         </div>
         <div className="empty">
           <a className="chip" {...linkProps('/archive')}>
-            查看全部归档
+            <T {...NAV_LABELS.allIssues} />
           </a>
         </div>
       </div>
@@ -94,7 +100,9 @@ export function IssueView({ date, isLatest }: { date: string; isLatest: boolean 
 
       {issue.summary.length > 0 && (
         <section className="issue-extra">
-          <h2 className="issue-extra-title">本期速览 · Overview</h2>
+          <h2 className="issue-extra-title">
+            <T zh="本期速览" en="Overview" />
+          </h2>
           <table className="summary-table">
             <thead>
               <tr>
@@ -122,7 +130,9 @@ export function IssueView({ date, isLatest }: { date: string; isLatest: boolean 
 
       {issue.comparisons.length > 0 && (
         <section className="issue-extra">
-          <h2 className="issue-extra-title">关联与对照 · Cross-reference</h2>
+          <h2 className="issue-extra-title">
+            <T zh="关联与对照" en="Cross-reference" />
+          </h2>
           <div className="compare-list">
             {issue.comparisons.map((c, i) => (
               <div className="compare-row" key={`${c.item}-${i}`}>
@@ -140,7 +150,9 @@ export function IssueView({ date, isLatest }: { date: string; isLatest: boolean 
 
       {issue.progress.length > 0 && (
         <section className="issue-extra">
-          <h2 className="issue-extra-title">进度 · Progress</h2>
+          <h2 className="issue-extra-title">
+            <T zh="进度" en="Progress" />
+          </h2>
           <ul className="progress-list">
             {issue.progress.map((p, i) => (
               <li key={i}>
@@ -154,7 +166,9 @@ export function IssueView({ date, isLatest }: { date: string; isLatest: boolean 
       <nav className="issue-nav" aria-label="期次导航">
         {prev ? (
           <a className="issue-nav-link" {...linkProps(`/issue/${prev.date}`)}>
-            <span className="issue-nav-dir">← 更早一期</span>
+            <span className="issue-nav-dir">
+              <T zh="← 更早一期" en="← Earlier" />
+            </span>
             <span className="issue-nav-title">
               {formatDate(prev.date)} · {prev.issueLabel}
             </span>
@@ -167,7 +181,9 @@ export function IssueView({ date, isLatest }: { date: string; isLatest: boolean 
             className="issue-nav-link issue-nav-link--next"
             {...linkProps(`/issue/${next.date}`)}
           >
-            <span className="issue-nav-dir">更晚一期 →</span>
+            <span className="issue-nav-dir">
+              <T zh="更晚一期 →" en="Later →" />
+            </span>
             <span className="issue-nav-title">
               {formatDate(next.date)} · {next.issueLabel}
             </span>

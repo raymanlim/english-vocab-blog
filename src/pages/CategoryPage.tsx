@@ -1,20 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import { WordRow } from '../components/WordRow';
+import { EmptyState } from '../components/EmptyState';
 import { formatDate, issueMeta, loadSearchIndex } from '../lib/data';
 import { filterByDomain, groupByDate } from '../lib/search';
 import { linkProps } from '../lib/router';
 import type { SearchEntry } from '../lib/types';
+import { NAV_LABELS, T } from '../lib/i18n';
 
 const META = {
   ai: {
     title: 'AI',
-    lede: '模型、推理、训练、智能体与 AI 工程语境下的高频词。',
+    ledeZh: '模型、推理、训练、智能体与 AI 工程语境下的高频词。',
+    ledeEn: 'High-frequency words in models, reasoning, training, agents and AI engineering.',
     other: 'finance' as const,
     otherLabel: 'Finance',
   },
   finance: {
     title: 'Finance',
-    lede: '投资、风险、估值、市场结构与资产定价语境下的高频词。',
+    ledeZh: '投资、风险、估值、市场结构与资产定价语境下的高频词。',
+    ledeEn: 'High-frequency words in investing, risk, valuation, market structure and asset pricing.',
     other: 'ai' as const,
     otherLabel: 'AI',
   },
@@ -51,32 +55,31 @@ export function CategoryPage({ domain }: { domain: 'ai' | 'finance' }) {
       </div>
 
       <p className="page-lede" style={{ paddingTop: 20 }}>
-        {meta.lede}
+        <T zh={meta.ledeZh} en={meta.ledeEn} />
       </p>
 
       <div className="chip-row" style={{ marginTop: 22 }}>
         <a className="chip" {...linkProps(`/${meta.other}`)}>
-          切换到 {meta.otherLabel}
+          <T zh={`切换到 ${meta.otherLabel}`} en={`Switch to ${meta.otherLabel}`} />
         </a>
         <a className="chip" {...linkProps('/archive')}>
-          全部归档
+          <T zh="全部归档" en="All issues" />
         </a>
         <a className="chip" {...linkProps('/search')}>
-          搜索
+          <T {...NAV_LABELS.search} />
         </a>
       </div>
 
       {!index && (
-        <div className="empty">
-          正在加载词条…
-          <div className="empty-hint">首次进入需要下载一次，之后浏览器会缓存</div>
-        </div>
+        <EmptyState zh="正在加载词条…" en="Loading entries…" hintZh="" hintEn="" />
       )}
 
       {index && groups.length === 0 && (
         <div className="empty">
-          该分类下暂无词条。
-          <div className="empty-hint">运行 npm run sync 后重试。</div>
+          <T zh="该分类下暂无词条。" en="No entries in this category." />
+          <div className="empty-hint">
+            <T zh="运行 npm run sync 后重试。" en="Run npm run sync and retry." />
+          </div>
         </div>
       )}
 

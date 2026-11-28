@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SearchBox } from '../components/SearchBox';
 import { WordRow } from '../components/WordRow';
+import { EmptyState } from '../components/EmptyState';
 import { loadSearchIndex, totalWords } from '../lib/data';
 import { SEARCH_SUGGESTIONS, search } from '../lib/search';
 import type { SearchEntry } from '../lib/types';
+import { T } from '../lib/i18n';
 
 export function SearchPage({ initialQuery }: { initialQuery: string }) {
   const [q, setQ] = useState(initialQuery);
@@ -35,7 +37,10 @@ export function SearchPage({ initialQuery }: { initialQuery: string }) {
       <div className="page-head" style={{ borderBottom: 'none', paddingBottom: 22 }}>
         <h1 className="page-title">Search</h1>
         <p className="page-lede">
-          检索全部 {totalWords} 个词条 —— 支持英文单词、中文释义、音标、领域与例句。
+          <T
+            zh={`检索全部 ${totalWords} 个词条 —— 支持英文单词、中文释义、音标、领域与例句。`}
+            en={`Search all ${totalWords} entries — by English word, Chinese meaning, phonetic, domain or example.`}
+          />
         </p>
       </div>
 
@@ -43,8 +48,7 @@ export function SearchPage({ initialQuery }: { initialQuery: string }) {
 
       {!index && (
         <div className="empty">
-          正在加载检索索引…
-          <div className="empty-hint">首次进入需要下载一次，之后浏览器会缓存</div>
+          <T zh="正在加载检索索引…" en="Loading search index…" />
         </div>
       )}
 
@@ -57,12 +61,12 @@ export function SearchPage({ initialQuery }: { initialQuery: string }) {
               </button>
             ))}
           </div>
-          <div className="empty">
-            输入关键词开始检索
-            <div className="empty-hint">
-              例如「风险」「cache」「volatility」或「第 12 期」
-            </div>
-          </div>
+          <EmptyState
+            zh="输入关键词开始检索"
+            en="Type a keyword to start searching"
+            hintZh="例如「风险」「cache」「volatility」或「第 12 期」"
+            hintEn='Try "risk", "cache", "volatility" or "issue 12"'
+          />
         </>
       )}
 
@@ -70,9 +74,16 @@ export function SearchPage({ initialQuery }: { initialQuery: string }) {
         <>
           <div className="search-meta">
             <span className="search-count">
-              {results.length} RESULT{results.length === 1 ? '' : 'S'}
+              <T
+                zh={`${results.length} 个结果`}
+                en={`${results.length} RESULT${results.length === 1 ? '' : 'S'}`}
+              />
             </span>
-            {results.length === 0 && <span className="search-count">未匹配到词条</span>}
+            {results.length === 0 && (
+              <span className="search-count">
+                <T zh="未匹配到词条" en="No matches" />
+              </span>
+            )}
           </div>
 
           {results.length > 0 && (
@@ -84,10 +95,12 @@ export function SearchPage({ initialQuery }: { initialQuery: string }) {
           )}
 
           {results.length === 0 && (
-            <div className="empty">
-              没有找到匹配「{q}」的词条
-              <div className="empty-hint">试试更短的关键词，或只输入单词的前几个字母</div>
-            </div>
+            <EmptyState
+              zh={`没有找到匹配「${q}」的词条`}
+              en={`No entries match "${q}"`}
+              hintZh="试试更短的关键词，或只输入单词的前几个字母"
+              hintEn="Try a shorter keyword, or just the first few letters of the word"
+            />
           )}
         </>
       )}

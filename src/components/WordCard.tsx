@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Inline } from '../lib/inline';
+import { T } from '../lib/i18n';
 import type { Word } from '../lib/types';
 import { isSpeechSupported, pickEnVoice, speak, useVoices } from '../lib/speak';
 import { loadStore, onStoreChange, saveStore, scheduleNew, todayStr, wordKey } from '../lib/srs';
@@ -57,6 +58,9 @@ function SrsToggle({ word }: { word: Word }) {
     saveStore(next);
   }
 
+  const label = has
+    ? { zh: '✓ 复习本中', en: '✓ In review' }
+    : { zh: '加入复习本', en: 'Add to review' };
   return (
     <button
       type="button"
@@ -64,7 +68,7 @@ function SrsToggle({ word }: { word: Word }) {
       onClick={toggle}
       title={has ? '已在复习本，点击移出' : '加入复习本，稍后就考你'}
     >
-      {has ? '✓ 复习本中' : '加入复习本'}
+      <T {...label} />
     </button>
   );
 }

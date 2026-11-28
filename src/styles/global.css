@@ -47,6 +47,83 @@
   --readw: 900px;
   --gutter: 32px;
   --radius: 2px;
+
+  /* 半透明页头底色（供 backdrop-filter 使用；主题切换时覆盖） */
+  --header-bg: rgba(250, 248, 243, 0.92);
+
+  /* 切换器选中态的语义色：避免用 --paper-raised 猜前景色 */
+  --control-active-bg: #003153;
+  --control-active-fg: #fffefb;
+}
+
+/* =========================================================== 外观主题 -- */
+/* 三档：paper（默认宣纸 / 普鲁士蓝）、dark（夜读）、crisp（纯白高对比）。
+   所有配色都是 CSS 变量，切换只改 <html data-theme>，不触发 React 重渲染。 */
+
+html[data-theme='dark'] {
+  --prussian: #cfe2f2;
+  --prussian-deep: #e8f2fa;
+  --prussian-mid: #7fb4d8;
+  --prussian-soft: #5d88a6;
+  --prussian-wash: #1b2833;
+
+  --paper: #12161b;
+  --paper-raised: #1a2027;
+  --paper-sunken: #0d1115;
+
+  --ink: #e7edf2;
+  --ink-2: #b9c6d1;
+  --ink-3: #8fa2b1;
+  --ink-4: #63757f;
+
+  --rule: #2b353e;
+  --rule-soft: #232c34;
+  --rule-strong: #3d4a55;
+
+  --ai: #8fc4e4;
+  --ai-bg: #172b38;
+  --ai-line: #2f4b5d;
+  --fin: #d8bb86;
+  --fin-bg: #2a2419;
+  --fin-line: #4d422d;
+
+  --header-bg: rgba(18, 22, 27, 0.92);
+
+  --control-active-bg: #cfe2f2;
+  --control-active-fg: #12161b;
+}
+
+html[data-theme='crisp'] {
+  --prussian: #002945;
+  --prussian-deep: #001b2e;
+  --prussian-mid: #1d4e70;
+  --prussian-soft: #527c99;
+  --prussian-wash: #eef3f7;
+
+  --paper: #ffffff;
+  --paper-raised: #ffffff;
+  --paper-sunken: #f6f7f8;
+
+  --ink: #101820;
+  --ink-2: #3c4a55;
+  --ink-3: #6b7a86;
+  --ink-4: #98a4ad;
+
+  --rule: #e2e6ea;
+  --rule-soft: #eef1f3;
+  --rule-strong: #cbd3d9;
+
+  --ai: #123f5c;
+  --ai-bg: #eaf2f7;
+  --ai-line: #bdd3e1;
+  --fin: #6b542e;
+  --fin-bg: #f7f2e8;
+  --fin-line: #dccdae;
+
+  --header-bg: rgba(255, 255, 255, 0.94);
+
+  --control-active-bg: #002945;
+  --control-active-fg: #ffffff;
 }
 
 /* ---------------------------------------------------------------- reset -- */
@@ -174,7 +251,7 @@ strong {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(250, 248, 243, 0.92);
+  background: var(--header-bg);
   backdrop-filter: saturate(180%) blur(10px);
   border-bottom: 1px solid var(--rule);
 }
@@ -271,6 +348,94 @@ strong {
 }
 .nav-toggle span::after {
   top: 6px;
+}
+
+/* ================================================== 双语文案显隐 -- */
+/*
+ * <T zh en /> 产生 .t-zh / .t-sep / .t-en 三段。
+ * zh：仅中文；en：仅英文；bi：中文 + 斜体小字英文（行内对照）。
+ * 只作用于界面文案；词卡正文标记的中文释义/例句翻译不参与此规则。
+ */
+html[data-lang='zh'] .t-en,
+html[data-lang='zh'] .t-sep {
+  display: none;
+}
+html[data-lang='en'] .t-zh,
+html[data-lang='en'] .t-sep {
+  display: none;
+}
+/* 默认（无 data-lang 时按中文处理） */
+html:not([data-lang]) .t-en,
+html:not([data-lang]) .t-sep {
+  display: none;
+}
+html[data-lang='bi'] .t-sep {
+  display: inline;
+  color: var(--ink-4);
+}
+html[data-lang='bi'] .t-en {
+  display: inline;
+  margin-left: 0.35em;
+  font-size: 0.76em;
+  font-style: italic;
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ================================================== 语言 / 外观切换器 -- */
+.site-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.control-sep {
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: var(--rule);
+}
+
+.control-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 5px 6px;
+  min-width: 22px;
+  cursor: pointer;
+  transition: color 0.16s, border-color 0.16s, background 0.16s;
+}
+
+.control-btn:hover {
+  color: var(--prussian);
+  border-color: var(--rule-strong);
+}
+
+.control-btn[aria-pressed='true'] {
+  color: var(--control-active-fg);
+  background: var(--control-active-bg);
+  border-color: var(--control-active-bg);
+}
+
+.theme-btn {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  min-width: 24px;
 }
 
 /* --------------------------------------------------------------- hero -- */
@@ -1392,6 +1557,30 @@ strong {
 
   .nav-toggle {
     display: flex;
+    margin-right: 0;
+    order: 3;
+  }
+
+  /* 移动端切换器：紧凑排布，视觉顺序 brand / controls / toggle */
+  .site-controls {
+    gap: 5px;
+    margin-left: auto;
+    order: 2;
+  }
+
+  .control-group {
+    gap: 0;
+  }
+
+  .control-btn {
+    font-size: 10px;
+    min-width: 20px;
+    padding: 5px 4px;
+  }
+
+  .theme-btn {
+    font-size: 11px;
+    min-width: 21px;
   }
 
   .site-nav {

@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import type { Route } from '../lib/router';
 import { linkProps } from '../lib/router';
+import { NAV_LABELS, T } from '../lib/i18n';
+import { SiteControls } from './SiteControls';
 
 const NAV = [
-  { label: 'Home', to: '/', match: 'home' },
-  { label: 'Archive', to: '/archive', match: 'archive' },
-  { label: 'AI', to: '/ai', match: 'cat-ai' },
-  { label: 'Finance', to: '/finance', match: 'cat-finance' },
-  { label: 'Review', to: '/review', match: 'review' },
-  { label: 'About', to: '/about', match: 'about' },
+  { zh: NAV_LABELS.home.zh, en: NAV_LABELS.home.en, to: '/', match: 'home' },
+  { zh: NAV_LABELS.archive.zh, en: NAV_LABELS.archive.en, to: '/archive', match: 'archive' },
+  { zh: 'AI', en: 'AI', to: '/ai', match: 'cat-ai' },
+  { zh: '金融', en: 'Finance', to: '/finance', match: 'cat-finance' },
+  { zh: '复习', en: 'Review', to: '/review', match: 'review' },
+  { zh: NAV_LABELS.about.zh, en: NAV_LABELS.about.en, to: '/about', match: 'about' },
 ] as const;
 
 function activeKey(route: Route): string {
@@ -60,15 +62,17 @@ export function Header({ route }: { route: Route }) {
         <nav className="site-nav" data-open={open ? 'true' : 'false'}>
           {NAV.map((item) => (
             <a
-              key={item.label}
+              key={item.to}
               className="nav-link"
               aria-current={active === item.match ? 'page' : undefined}
               {...linkProps(item.to)}
             >
-              {item.label}
+              <T zh={item.zh} en={item.en} />
             </a>
           ))}
         </nav>
+
+        <SiteControls />
       </div>
     </header>
   );

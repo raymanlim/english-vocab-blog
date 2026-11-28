@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { allWords } from '../lib/data';
 import { linkProps } from '../lib/router';
 import { loadStore, onStoreChange, srsSummary, todayStr } from '../lib/srs';
+import { T } from '../lib/i18n';
 
 /**
  * 首页复习入口 —— 一句话告诉用户「今天该回来复习几个词」。
@@ -21,10 +22,10 @@ export function ReviewBanner() {
       <div className="rv-banner rv-banner--clear">
         <span className="rv-banner-dot" aria-hidden="true" />
         <span className="rv-banner-text">
-          今日复习已清空 · no cards due today
+          <T zh="今日复习已清空" en="No cards due today" />
         </span>
         <a className="rv-banner-link" {...linkProps('/review')}>
-          查看复习本
+          <T zh="查看复习本" en="Open review list" />
         </a>
       </div>
     );
@@ -34,11 +35,19 @@ export function ReviewBanner() {
     <div className="rv-banner">
       <span className="rv-banner-dot" aria-hidden="true" />
       <span className="rv-banner-text">
-        <strong>{sum.due}</strong> 个到期词{sum.fresh > 0 && <> · <strong>{sum.fresh}</strong> 个新词</>}
-        <span className="rv-banner-sub">due today · review 5 min</span>
+        <strong>{sum.due}</strong> <T zh="个到期词" en="due" />
+        {sum.fresh > 0 && (
+          <>
+            {' · '}
+            <strong>{sum.fresh}</strong> <T zh="个新词" en="new" />
+          </>
+        )}
+        <span className="rv-banner-sub">
+          <T zh="今日到期 · 复习 5 分钟" en="due today · review 5 min" />
+        </span>
       </span>
       <a className="rv-banner-cta" {...linkProps('/review')}>
-        开始复习 →
+        <T zh="开始复习 →" en="Start review →" />
       </a>
     </div>
   );

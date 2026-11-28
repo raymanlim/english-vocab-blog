@@ -1,5 +1,6 @@
 import { compactDomainText, formatDate, issuesNewestFirst, manifest } from '../lib/data';
 import { linkProps } from '../lib/router';
+import { T } from '../lib/i18n';
 
 export function ArchivePage() {
   return (
@@ -7,18 +8,30 @@ export function ArchivePage() {
       <div className="page-head">
         <h1 className="page-title">Archive</h1>
         <p className="page-lede">
-          共 {manifest.totals.days} 天 · {manifest.totals.issues} 期 · {manifest.totals.words} 词
-          （{manifest.totals.ai} AI · {manifest.totals.finance} Finance），按日期倒序。
+          <T
+            zh={`共 ${manifest.totals.days} 天 · ${manifest.totals.issues} 期 · ${manifest.totals.words} 词（${manifest.totals.ai} AI · ${manifest.totals.finance} Finance），按日期倒序。`}
+            en={`${manifest.totals.days} days · ${manifest.totals.issues} issues · ${manifest.totals.words} words (${manifest.totals.ai} AI · ${manifest.totals.finance} Finance), newest first.`}
+          />
         </p>
       </div>
 
       <div className="archive">
         <div className="archive-head">
-          <span className="eyebrow">日期</span>
-          <span className="eyebrow">期号</span>
-          <span className="eyebrow">主题</span>
-          <span className="eyebrow">词数</span>
-          <span className="eyebrow archive-split">领域</span>
+          <span className="eyebrow">
+            <T zh="日期" en="Date" />
+          </span>
+          <span className="eyebrow">
+            <T zh="期号" en="Issue" />
+          </span>
+          <span className="eyebrow">
+            <T zh="主题" en="Theme" />
+          </span>
+          <span className="eyebrow">
+            <T zh="词数" en="Words" />
+          </span>
+          <span className="eyebrow archive-split">
+            <T zh="领域" en="Domain" />
+          </span>
         </div>
 
         {issuesNewestFirst.map((issue) => (

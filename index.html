@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh" data-lang="zh" data-theme="paper">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -12,6 +12,28 @@
       content="AI × Finance English — 每天 5 个单词，用真实 AI、金融与科技语境学英语的个人知识博客。"
     />
     <title>每天英语单词 · AI × Finance English</title>
+
+    <!--
+      Anti-FOUC：在首帧绘制前应用已保存的语言 / 外观。
+      与 src/lib/i18n.tsx 的键名必须一致（dv_lang / dv_theme）。
+      React 挂载后 initSiteControls() 会再做一次校正。
+    -->
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement;
+          var l = localStorage.getItem('dv_lang');
+          var t = localStorage.getItem('dv_theme');
+          if (l && ['zh', 'en', 'bi'].indexOf(l) !== -1) {
+            d.setAttribute('data-lang', l);
+            d.setAttribute('lang', l === 'en' ? 'en' : 'zh');
+          }
+          if (t && ['paper', 'dark', 'crisp'].indexOf(t) !== -1) {
+            d.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!--
       Open Graph / Twitter 卡片。
