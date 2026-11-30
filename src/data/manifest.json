@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-11-25T03:58:16.792Z",
+  "generatedAt": "2026-11-30T03:39:11.033Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 68,
-    "days": 67,
-    "words": 340,
-    "ai": 204,
-    "finance": 136,
+    "issues": 69,
+    "days": 68,
+    "words": 345,
+    "ai": 207,
+    "finance": 138,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-11-30",
+      "issueNo": 69,
+      "issueSpan": 1,
+      "issueLabel": "第 69 期",
+      "issueNoLabel": "69",
+      "theme": "省算力的三条路径（压缩 KV · 跳过整层 · 稳住长文本） · 风险调整收益的两把尺（卡玛比率 · 特雷诺比率）",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 68 期 340 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "multi-head latent attention (MLA)",
+        "mixture-of-depths (MoD)",
+        "attention sink",
+        "Calmar ratio",
+        "Treynor ratio"
+      ]
+    },
     {
       "date": "2026-11-25",
       "issueNo": 68,

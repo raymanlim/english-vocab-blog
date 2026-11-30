@@ -1,0 +1,201 @@
+{
+  "date": "2026-11-30",
+  "issueNo": 69,
+  "issueSpan": 1,
+  "issueLabel": "第 69 期",
+  "issueNoLabel": "69",
+  "theme": "省算力的三条路径（压缩 KV · 跳过整层 · 稳住长文本） · 风险调整收益的两把尺（卡玛比率 · 特雷诺比率）",
+  "themeRaw": "省算力的三条路径（压缩 KV · 跳过整层 · 稳住长文本）+ 风险调整收益的两把尺（卡玛比率 · 特雷诺比率）",
+  "note": "本期 5 词（3 AI + 2 金融），已与前 68 期 340 词去重",
+  "title": "每日英语 5 词 · 2026-11-30",
+  "counts": {
+    "ai": 3,
+    "finance": 2,
+    "both": 0,
+    "other": 0
+  },
+  "words": [
+    {
+      "no": 1,
+      "word": "multi-head latent attention (MLA)",
+      "issueNoLocal": 69,
+      "phonetic": "/ˈmʌlti hed ˈleɪtnt əˈtenʃn/",
+      "pos": "n.",
+      "posRaw": "n.（相关：multi-head attention (MHA)、grouped-query attention (GQA)、multi-query attention (MQA)、KV cache、PagedAttention、low-rank adaptation (LoRA)、latent、FlashAttention、sliding window attention (SWA)、linear attention、float8 quantization）",
+      "related": [
+        "multi-head attention (MHA)",
+        "grouped-query attention (GQA)",
+        "multi-query attention (MQA)",
+        "KV cache",
+        "PagedAttention",
+        "low-rank adaptation (LoRA)",
+        "latent",
+        "FlashAttention",
+        "sliding window attention (SWA)",
+        "linear attention",
+        "float8 quantization"
+      ],
+      "meaning": "【AI】多头潜在注意力——DeepSeek-V2/V3 提出的一种注意力架构，核心是把 KV cache 低秩压缩到潜向量（latent vector）：不再为每个 head 缓存完整的高维 K/V，而是把多个 head 的 K/V 联合压缩成一个低维潜向量，推理时再经上投影还原出各 head 的 K/V。标准 MHA 的 KV cache 随头数线性增长，是长上下文推理显存的主要瓶颈；MQA（已学）让所有头共享一份 K/V、GQA（已学）分组共享，都以「共享」省显存但损失表达能力；MLA 换思路——保留每头独立的「还原」能力，却只存一份压缩表示，实现「MQA 级显存 + 接近 MHA 的质量」。关键机制：① 压缩在低秩空间完成，与 LoRA（已学）的低秩思想同源；② 位置编码需特殊处理——RoPE（已学）直接作用在压缩后的潜向量上会破坏低秩结构，DeepSeek 的解法是「解耦 RoPE」，把位置部分与内容部分分离存储；③ 与 FlashAttention（已学）正交——后者优化访存，MLA 减少需要存的数据量。（接续 multi-head attention (MHA) / grouped-query attention (GQA) / KV cache）",
+      "gloss": "多头潜在注意力",
+      "example": "DeepSeek's multi-head latent attention compresses the KV cache into a low-dimensional latent vector, cutting memory use sharply while preserving near-MHA quality.",
+      "exampleCn": "DeepSeek 的多头潜在注意力把 KV 缓存压缩成低维潜向量，在保持接近 MHA 质量的同时大幅降低显存占用。",
+      "memory": "**记忆锚点**：MLA = 「把 128 本各自的笔记本（每头 K/V）压成一本速记册（潜向量），要用时再现场翻译还原」——MHA 是每人记一本（好但贵），MQA 是所有人共看一本（省但糙），MLA 是「一本压缩速记 + 各人自带翻译器」，省与好兼得。**为什么重要**：① 它是 DeepSeek 把长上下文推理成本打下来的核心创新，直接解释了「同样上下文为什么它更便宜」；② 它把低秩（LoRA 已学）、KV cache（已学）、GQA/MQA（已学）串成一条显存优化主线。**关键权衡**：① 压缩率越高越省显存但信息损失越大；② 省显存 vs 上投影带来的额外算力；③ 解耦 RoPE 增加工程复杂度。**实践要点**：① 看模型规格先看每 token 的 KV 字节数，这才是长文本成本的真正瓶颈；② 与 FlashAttention、PagedAttention 叠加可再优化；③ 压缩率不是越高越好，要在长文档检索任务上实测。**易混点**：MLA 压缩的是「存下来的 K/V」，不是模型权重（那是 LoRA / quantization）；与 MQA/GQA 的「共享」思路不同，MLA 是「压缩后还原」；别以为 RoPE 直接作用在潜向量上，解耦是关键实现细节；MLA ≠ linear attention——后者改注意力复杂度，MLA 改 KV 存储形态。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 2,
+      "word": "mixture-of-depths (MoD)",
+      "issueNoLocal": 69,
+      "phonetic": "/ˈmɪkstʃər ɒv depθs/",
+      "pos": "n.",
+      "posRaw": "n.（相关：mixture-of-experts (MoE)、router、transformer、feed-forward network (FFN)、layer normalization、conditional computation、compute-optimal、test-time compute、sparse、top-p (nucleus) sampling、perplexity、capacity factor）",
+      "related": [
+        "mixture-of-experts (MoE)",
+        "router",
+        "transformer",
+        "feed-forward network (FFN)",
+        "layer normalization",
+        "conditional computation",
+        "compute-optimal",
+        "test-time compute",
+        "sparse",
+        "top-p (nucleus) sampling",
+        "perplexity",
+        "capacity factor"
+      ],
+      "meaning": "【AI】深度混合——一种「按 token 动态跳过整层」的条件计算（conditional computation）架构，与 MoE（已学，按 token 选择 FFN 专家）互补：MoE 在「同一层内横向选专家」，MoD 在「纵向决定是否计算这一层」。实现方式是给每个 transformer 层配一个轻量路由器（router，已学），对每个 token 输出保留/跳过分数，只让分数足够高的 token 通过该层的注意力与 FFN（已学），其余 token 经残差连接直连下一层；为保证 GPU 利用率，通常每层设定固定 token 预算（capacity），按分数取 top-k，避免动态 batch 造成空转。关键性质：① 它在「深度」维度做稀疏化，与 MoE 的「宽度/专家」维度正交，二者可叠加；② 平均每层只处理部分 token，等于用更少算力换更深的网络，可在同等预算下堆更多层；③ 训练需配合辅助损失（auxiliary loss）平衡各层利用率，否则路由器可能塌缩到「全跳」或「全过」。代价：token 在不同层走不同路径，破坏层间一致性，对需要深层多步推理的任务可能掉点；动态路由的工程实现也更复杂。（接续 mixture-of-experts (MoE) / router / transformer）",
+      "gloss": "深度混合",
+      "example": "Mixture-of-depths lets each token skip entire transformer layers, spending compute only where it is needed instead of running a fixed path for every token.",
+      "exampleCn": "深度混合让每个 token 跳过整个 Transformer 层，只在需要的地方花算力，而不是为每个 token 跑一遍固定路径。",
+      "memory": "**记忆锚点**：MoE 是「每层开很多小灶（专家），每个 token 挑一个吃」；MoD 是「一栋楼每层设关卡，token 打分不够就直接坐电梯上楼，不进这一层的房间」——一个省在横向宽度，一个省在纵向深度。**为什么重要**：① 它把条件计算从专家维度扩展到层维度，是理解「同等算力下如何堆更深」的关键；② 它把 MoE（已学）、router（已学）、compute-optimal（已学）串成「算力花在刀刃上」的完整图景。**关键权衡**：① 平均算力下降 vs 深层推理任务可能掉点；② 层间路径不一致 vs 工程实现复杂；③ 固定 token 预算保效率 vs 灵活性受限。**实践要点**：① 与 MoE 叠加时辅助损失要分别设计；② capacity 需按任务难度调，简单任务可跳更多层；③ 评估别只看 perplexity，要看多步推理任务。**易混点**：MoD 跳过的是「整层」（注意力 + FFN），MoE 只换 FFN、注意力仍共享；别与 early stopping（已学，训练早停）混淆；层路由 ≠ 训练后永久删层，MoD 是推理时动态决定；与 test-time compute（已学）不同，MoD 省的是每 token 的层数，不是采样次数。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 3,
+      "word": "attention sink",
+      "issueNoLocal": 69,
+      "phonetic": "/əˈtenʃn sɪŋk/",
+      "pos": "n.",
+      "posRaw": "n.（相关：sliding window attention (SWA)、long context、KV cache、softmax、attention、streaming、RoPE、perplexity、transformer、local attention、attention score、full attention）",
+      "related": [
+        "sliding window attention (SWA)",
+        "long context",
+        "KV cache",
+        "softmax",
+        "attention",
+        "streaming",
+        "RoPE",
+        "perplexity",
+        "transformer",
+        "local attention",
+        "attention score",
+        "full attention"
+      ],
+      "meaning": "【AI】注意力汇聚点（又称注意力陷阱）——长上下文流式推理中的一种现象与工程技巧：把序列开头少数几个 token（通常 4 个左右，常是 BOS 等无语义 token）始终保留在注意力可见范围内，让它们吸收大量注意力权重，充当「注意力缓冲区」。发现背景：使用滑动窗口注意力（SWA，已学）或量化 KV cache 处理超长文本时，一旦开头 token 被窗口移出，模型质量会断崖式下跌——原因是 softmax（已学）要求注意力权重归一化到 1，当窗口内没有「足够不重要」的位置承接剩余权重时，模型会把权重挤到个别 token 上造成数值失衡；保留开头几个 token 作为固定锚点可稳定注意力分布。工程上，StreamingLLM 用「attention sink + 滚动窗口缓存」的组合，使模型在无限长流上保持恒定显存与稳定质量。关键点：① sink token 不需要语义内容，价值在于「位置固定、始终可见」；② 它解释了为什么「只保留最近 W 个 token」会失败——不是丢了信息，而是丢了注意力的归一化缓冲；③ 与 SWA（已学）配合是长文本部署的标配，等价于「窗口 + 锚点」。（接续 sliding window attention (SWA) / long context / softmax）",
+      "gloss": "注意力汇聚点",
+      "example": "Without attention sinks, streaming inference collapses once the first tokens leave the sliding window, even when the recent context is still intact.",
+      "exampleCn": "没有注意力汇聚点时，一旦开头的 token 移出滑动窗口，流式推理就会崩溃，即使近期上下文仍完整。",
+      "memory": "**记忆锚点**：attention sink = 「会场里固定坐着几位『缓冲观众』，让主持人的注意力有地方落脚，不至于把全部目光死死盯在一个人身上」——他们不发言（无语义），少了他们全场却会尴尬（质量崩塌）。**为什么重要**：① 它揭示长上下文失败的真正原因常是「注意力数值失衡」而非「信息丢失」，是理解流式推理的关键；② 它把 SWA（已学）、softmax（已学）、KV cache（已学）串成长文本部署的完整方案。**关键权衡**：① 固定锚点稳质量 vs 占用少量窗口位置；② 恒定显存 vs 开头 token 永久保留；③ 简单有效 vs 不解决精确长距离检索。**实践要点**：① 流式/超长对话务必保留开头约 4 个 token 不进滚动缓存；② 与 SWA、PagedAttention 组合使用；③ 长文本评估要用「大海捞针」式远距离召回，别只看 perplexity。**易混点**：sink token 是位置锚点而非重要内容，别误当成摘要或系统提示词；attention sink 是「现象 + 技巧」，不是新的注意力公式；与 RoPE（已学）的位置外推方案不同，sink 解决的是窗口溢出时的权重稳定；它不是 jailbreak（已学）意义上的提示注入。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 4,
+      "word": "Calmar ratio",
+      "issueNoLocal": 69,
+      "phonetic": "/ˈkælmɑː ˈreɪʃiəʊ/",
+      "pos": "n.",
+      "posRaw": "n.（相关：Sharpe ratio、Sortino ratio、drawdown、maximum drawdown、annualized return、risk-reward ratio、information ratio (IR)、CAGR、compounding、risk parity）",
+      "related": [
+        "Sharpe ratio",
+        "Sortino ratio",
+        "drawdown",
+        "maximum drawdown",
+        "annualized return",
+        "risk-reward ratio",
+        "information ratio (IR)",
+        "CAGR",
+        "compounding",
+        "risk parity"
+      ],
+      "meaning": "【金融】卡玛比率——年化收益率与最大回撤（maximum drawdown）之比，Calmar ratio = 年化收益 / |最大回撤|，衡量「每承受一单位历史最坏亏损，换来多少回报」。与 Sharpe（已学，分母为总波动率标准差）、Sortino（已学，分母为下行波动）不同，Calmar 直接用「实际发生过的最惨亏损」作分母，更贴近投资者对「最坏能亏多少」的直觉。数值越高表示收益相对历史最大回撤越划算；对冲基金与 CTA 策略常用它比较，经验上「大于 0.5 尚可、1 以上优秀」，但阈值随策略类型与周期变化，并非绝对标准。局限：① 分母只取单一历史最大回撤点，对回撤持续时间与发生频次不敏感——两次 -20% 与一次 -20% 可能得到相同比率；② 完全依赖历史区间，若样本期未含极端行情会严重高估；③ 对短期高收益策略易失真，须配合足够长的回溯期（通常 3–5 年）。（接续 Sharpe ratio / Sortino ratio / drawdown）",
+      "gloss": "卡玛比率",
+      "example": "The fund's Calmar ratio looked impressive until a longer lookback revealed a deeper drawdown that had been excluded from the sample.",
+      "exampleCn": "这只基金的卡玛比率起初看起来亮眼，直到拉长回溯期才发现样本遗漏了一次更深的回撤。",
+      "memory": "**记忆锚点**：Calmar = 「赚到的钱 ÷ 最惨的一次亏」——Sharpe 用「颠簸程度」当分母，Sortino 用「往下颠的程度」，Calmar 干脆用「摔得最狠的那一跤」，最贴近「为赚这些钱最多得忍多大亏损」这个问题。**为什么重要**：① 它补齐风险调整收益工具箱的最后一块——波动（Sharpe）、下行波动（Sortino）、最坏亏损（Calmar）三种风险口径；② 它把 drawdown（已学）、CAGR（已学）组合成可直接比较的单一数字。**关键权衡**：① 直觉性强、易与最大亏损对齐 vs 只取单一历史点、忽略频次与时长；② 跨策略可比 vs 对回溯期极度敏感。**实践要点**：① 必须核对回溯期长度与是否包含极端行情；② 与 Sharpe、Sortino 一起看，别单看一个；③ 关注最大回撤的恢复时间（underwater duration），比率高但三年不回本仍难接受。**易混点**：Calmar 分母是最大回撤的绝对值（百分比），不是波动率；maximum drawdown 是「峰到谷」的跌幅，不等于累计亏损；别与 Treynor（分母 beta）混淆；高 Calmar 不代表未来回撤小，它只是历史统计。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    },
+    {
+      "no": 5,
+      "word": "Treynor ratio",
+      "issueNoLocal": 69,
+      "phonetic": "/ˈtreɪnɔː ˈreɪʃiəʊ/",
+      "pos": "n.",
+      "posRaw": "n.（相关：Sharpe ratio、beta、alpha、capital asset pricing model (CAPM)、systematic risk、idiosyncratic risk、Jensen's alpha、risk-adjusted return、benchmark）",
+      "related": [
+        "Sharpe ratio",
+        "beta",
+        "alpha",
+        "capital asset pricing model (CAPM)",
+        "systematic risk",
+        "idiosyncratic risk",
+        "Jensen's alpha",
+        "risk-adjusted return",
+        "benchmark"
+      ],
+      "meaning": "【金融】特雷诺比率——超额收益与系统性风险（beta，已学）之比，Treynor ratio =（组合收益率 − 无风险利率）/ beta，衡量「每承担一单位不可分散的市场风险，获得多少超额回报」。与 Sharpe（已学，分母是总风险即标准差）的关键区别：Treynor 假设投资者已充分分散，非系统性风险（idiosyncratic risk，已学）已被消除，因此只惩罚无法通过分散化消除的市场风险（systematic risk，已学）。这决定了适用场景——比较充分分散的基金/组合时更合适；对集中持股、单一个股或尚未分散的组合，用 Treynor 会忽略特有风险而高估表现，此时 Sharpe 更可靠。它源自资本资产定价模型（CAPM）的风险收益框架，与 Jensen's alpha（相对 CAPM 定价的超额偏离）同源。局限：① beta 是相对基准的敏感度，基准指数选择直接影响结果；② beta 为负或接近零时比率失真（符号反转或数值爆炸）；③ 只反映超额收益相对 beta 的效率，不说明收益来源是否可持续。（接续 Sharpe ratio / beta / systematic risk）",
+      "gloss": "特雷诺比率",
+      "example": "The concentrated semiconductor fund posted a strong Treynor ratio, but its Sharpe ratio told a rougher story because idiosyncratic risk remained large.",
+      "exampleCn": "这只集中持股的半导体基金特雷诺比率亮眼，但因特有风险仍然很大，其夏普比率讲出的故事要粗糙得多。",
+      "memory": "**记忆锚点**：Sharpe 问「每颠簸一单位赚多少」，Treynor 问「每跟着大盘波动一单位赚多少」——分母从「自己的总波动」换成「跟大盘的联动（beta）」，等于默认你已经把个股风险分散掉了。**为什么重要**：① 它与 Sharpe（已学）、Sortino（已学）、Calmar（本期）构成四种风险口径的完整矩阵：总波动 / 下行波动 / 最大回撤 / 市场风险；② 它把 beta（已学）、systematic risk（已学）、CAPM 串成「风险该按什么口径定价」的主线。**关键权衡**：① 聚焦不可分散风险、适合已分散组合 vs 忽略集中持仓的特有风险；② 跨组合可比 vs 对基准选择敏感。**实践要点**：① 分散充分的基金比较用 Treynor，集中持仓用 Sharpe；② beta 近零或为负时改用其他指标；③ 与 Jensen's alpha 一起看，判断超额收益是否真跑赢 CAPM 定价。**易混点**：beta 是相对基准的敏感度，不是波动率本身；Treynor 分母是 beta 不是标准差，别与 Sharpe 记混；高 Treynor 不等于没有特有风险，恰恰是「假设你没有」；与 Calmar（本期）区别在于分母是市场风险敏感度而非历史最大亏损。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    }
+  ],
+  "summary": [
+    {
+      "no": "1",
+      "word": "multi-head latent attention (MLA)",
+      "phonetic": "/ˈmʌlti hed ˈleɪtnt əˈtenʃn/",
+      "domain": "AI",
+      "point": "把 KV cache 低秩压成潜向量，MQA 级显存近 MHA 质量，须解耦 RoPE"
+    },
+    {
+      "no": "2",
+      "word": "mixture-of-depths (MoD)",
+      "phonetic": "/ˈmɪkstʃər ɒv depθs/",
+      "domain": "AI",
+      "point": "按 token 动态跳过整层，与 MoE 宽度稀疏正交，容量预算保效率"
+    },
+    {
+      "no": "3",
+      "word": "attention sink",
+      "phonetic": "/əˈtenʃn sɪŋk/",
+      "domain": "AI",
+      "point": "开头固定 token 作注意力锚点，稳住流式长文本，配 SWA 恒定显存"
+    },
+    {
+      "no": "4",
+      "word": "Calmar ratio",
+      "phonetic": "/ˈkælmɑː ˈreɪʃiəʊ/",
+      "domain": "金融",
+      "point": "年化收益 ÷ 最大回撤，直觉但只取单一历史点，须看回溯期"
+    },
+    {
+      "no": "5",
+      "word": "Treynor ratio",
+      "phonetic": "/ˈtreɪnɔː ˈreɪʃiəʊ/",
+      "domain": "金融",
+      "point": "超额收益 ÷ beta，只罚系统性风险，适合已分散组合"
+    }
+  ],
+  "comparisons": [],
+  "progress": [
+    "本期：第 69 期，5 词",
+    "累计：**345 词**（207 AI + 138 金融）",
+    "归档格式：MD 词卡 + KAMI One-Pager PNG + Telegram 推送"
+  ]
+}
