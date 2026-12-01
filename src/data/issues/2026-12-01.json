@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-01",
+  "issueNo": 70,
+  "issueSpan": 1,
+  "issueLabel": "第 70 期",
+  "issueNoLabel": "70",
+  "theme": "近邻检索的「分桶 · 建图 · 压缩」 · 期权定价的「波动率形状 · 平价约束」",
+  "themeRaw": "近邻检索的「分桶 · 建图 · 压缩」+ 期权定价的「波动率形状 · 平价约束」",
+  "note": "本期 5 词（3 AI + 2 金融），已与前 69 期 345 词去重",
+  "title": "每日英语 5 词 · 2026-12-01",
+  "counts": {
+    "ai": 3,
+    "finance": 2,
+    "both": 0,
+    "other": 0
+  },
+  "words": [
+    {
+      "no": 1,
+      "word": "inverted file index (IVF)",
+      "issueNoLocal": 70,
+      "phonetic": "/ɪnˈvɜːtɪd faɪl ˈɪndeks/",
+      "pos": "n.",
+      "posRaw": "n.（相关：approximate nearest neighbor (ANN)、vector database、cosine similarity、product quantization (PQ)、HNSW、clustering、centroid、embedding、k-means、recall）",
+      "related": [
+        "approximate nearest neighbor (ANN)",
+        "vector database",
+        "cosine similarity",
+        "product quantization (PQ)",
+        "HNSW",
+        "clustering",
+        "centroid",
+        "embedding",
+        "k-means",
+        "recall"
+      ],
+      "meaning": "【AI】倒排文件索引——向量检索中「先分桶、再细查」的粗量化（coarse quantization）结构，是加速近似最近邻搜索（ANN，已学）的基础组件。思路与文本检索里的倒排索引同名同理：不给每个查询遍历全库，而是先用 k-means 把向量聚成若干簇（cluster），每个簇中心叫质心（centroid），把每个向量只存进它最近的簇对应的「倒排列表」；查询时先找出与查询向量最近的若干个质心（nprobe 参数控制探几个桶），只在这些桶内做精确距离计算，把全库扫描缩小到几个桶。关键权衡：① 桶数越多、每桶越小，扫描越快，但质心本身的计算与存储开销上升；② nprobe 越大召回率（recall）越高但越慢——这是 ANN 经典的「速度—召回」旋钮；③ 分桶是有损的，真正的近邻可能落在相邻桶里被漏掉，因此 IVF 常与 PQ（本期）叠加：IVF 缩范围、PQ 压向量，两者组合即经典的 IVF-PQ。（接续 approximate nearest neighbor (ANN) / vector database / cosine similarity）",
+      "gloss": "倒排文件索引",
+      "example": "An inverted file index partitions the embedding space into coarse clusters so a query only scans the few buckets whose centroids lie closest to it.",
+      "exampleCn": "倒排文件索引把嵌入空间划分成若干粗簇，使查询只需扫描质心离它最近的少数几个桶。",
+      "memory": "**记忆锚点**：IVF = 图书馆先把书按主题分到几个房间（簇），找书时只进最相关的两三个房间，而不是逐本翻遍全馆——nprobe 就是「进几个房间」，进得越多越不容易漏、但走得越慢。**为什么重要**：① 它是把「全库扫描」变成「分桶细查」的第一步，是理解 ANN 为什么快的核心；② 它把 ANN（已学）、vector database（已学）、cosine similarity（已学）、PQ（本期）串成一条检索加速链。**关键权衡**：① 桶数 vs 质心开销；② nprobe 召回 vs 延迟；③ 分桶有损——边界近邻可能被漏。**实践要点**：① nprobe 是上线后第一个要调的参数，先用小样本画「召回—延迟」曲线；② 桶数经验值约为向量数的平方根量级，需按数据分布实测；③ 与 PQ 叠加时注意先粗分桶再压缩，顺序不能反。**易混点**：IVF 的「倒排」借自文本检索，但存的是向量 ID 不是词项；IVF 只负责缩范围，不负责压缩（那是 PQ）；与 HNSW（本期）不同，IVF 靠「聚类分桶」而非「图导航」；nprobe ≠ top-k，前者管探几个桶、后者管返回几个结果。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 2,
+      "word": "hierarchical navigable small world (HNSW)",
+      "issueNoLocal": 70,
+      "phonetic": "/ˌhaɪəˈɑːkɪkl ˈnævɪɡeɪtəbl smɔːl wɜːld/",
+      "pos": "n.",
+      "posRaw": "n.（相关：approximate nearest neighbor (ANN)、vector database、cosine similarity、inverted file index (IVF)、product quantization (PQ)、graph index、embedding、recall、latency、six degrees of separation）",
+      "related": [
+        "approximate nearest neighbor (ANN)",
+        "vector database",
+        "cosine similarity",
+        "inverted file index (IVF)",
+        "product quantization (PQ)",
+        "graph index",
+        "embedding",
+        "recall",
+        "latency",
+        "six degrees of separation"
+      ],
+      "meaning": "【AI】分层可导航小世界图——当前最常用的向量图索引结构，用「多层近邻图 + 贪心导航」实现极快的近似最近邻搜索（ANN，已学）。核心思想来自小世界网络（六度分隔）：给每个向量节点预先连上少量近邻，构成一张图；查询时从顶层入口出发，贪心地跳到「离查询更近」的节点，直到局部最优再下到下一层继续，底层做精确细查。分层的作用是「先粗后细」——上层节点稀疏、边跨度大，几步就能跨过整个空间到达目标区域；下层节点密集、边跨度小，负责局部精修。关键参数：M（每节点连边数，越大越准但越占内存与构建时间）、efConstruction（建图时的候选列表长度）、efSearch（查询时的候选列表长度，是运行时「召回—延迟」旋钮）。与 IVF（本期）对比：IVF 靠「聚类分桶」缩范围，HNSW 靠「图导航」逐步逼近；HNSW 通常召回更高、延迟更低，但内存占用明显更大（要存图结构），且不支持像 PQ 那样的强压缩。（接续 approximate nearest neighbor (ANN) / vector database / cosine similarity）",
+      "gloss": "分层可导航小世界图",
+      "example": "Hierarchical navigable small world graphs let a query hop across a multi-layer neighbor graph, reaching the target region in a handful of steps instead of scanning the corpus.",
+      "exampleCn": "分层可导航小世界图让查询在多层近邻图上跳跃，只用几步就到达目标区域，而不必扫描整个语料库。",
+      "memory": "**记忆锚点**：HNSW = 地铁快线 + 慢线——上层是「跨城快线」几站跨过大半个空间，下层是「本地慢线」一站站精修到目的地；IVF 是「先选对城区再挨家找」，HNSW 是「一路问路跳过去」。**为什么重要**：① 它是当今主流向量数据库（FAISS、Milvus、Qdrant、pgvector 等）的默认索引之一，理解它就理解了 RAG 检索延迟从何而来；② 它把 ANN（已学）、vector database（已学）、latency（已学）与「小世界网络」串成一条线。**关键权衡**：① 高召回低延迟 vs 图结构吃内存；② M/efSearch 越大越准但越慢；③ 构建成本高，增删向量麻烦。**实践要点**：① efSearch 是上线后首要调参项，先画召回—延迟曲线；② 内存敏感场景考虑 HNSW + PQ 压缩或改用 IVF；③ 批量导入后再建图，避免逐条插入。**易混点**：HNSW 是图索引不是树，别当成 KD-tree；efSearch ≠ top-k，前者是搜索时维护的候选集大小；与 IVF 不同，HNSW 没有「桶」和「nprobe」；分层是为了加速导航，不是把数据分层存储。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 3,
+      "word": "product quantization (PQ)",
+      "issueNoLocal": 70,
+      "phonetic": "/ˈprɒdʌkt ˌkwɒntaɪˈzeɪʃn/",
+      "pos": "n.",
+      "posRaw": "n.（相关：quantization、approximate nearest neighbor (ANN)、vector database、inverted file index (IVF)、HNSW、cosine similarity、embedding、compression、codebook、latency）",
+      "related": [
+        "quantization",
+        "approximate nearest neighbor (ANN)",
+        "vector database",
+        "inverted file index (IVF)",
+        "HNSW",
+        "cosine similarity",
+        "embedding",
+        "compression",
+        "codebook",
+        "latency"
+      ],
+      "meaning": "【AI】乘积量化——把高维向量压缩成极短编码的向量压缩技术，是海量向量检索省内存的核心手段，常与 IVF（本期）组合成 IVF-PQ。做法：把 d 维向量切成 m 段（子向量），对每一段单独训练一个小型码本（codebook，即若干代表向量）；存储时每段只用最近代表向量的编号（通常 1 字节）代替原始浮点，于是一个原本 d×4 字节的向量被压成 m 字节——128 维浮点向量（512 字节）切成 8 段后只需 8 字节，压缩约 64 倍。查询时用查表（ADC，asymmetric distance computation）近似算距离：预计算查询子向量与各码本代表的距离表，再查表累加，避免还原原始向量。关键权衡：① 压缩率越高（m 越小、每段码本越小）越省内存，但量化误差越大、召回下降；② 它是有损压缩，距离是近似值，不适合对精度极敏感的场景；③ 训练码本需要代表性样本，数据分布漂移后需重训。与量化（quantization，已学）的关系：后者是通用概念（把连续值映射到离散档），PQ 是它在向量检索里的结构化应用——「分段 + 各自码本」而非整体量化。（接续 quantization / approximate nearest neighbor (ANN) / vector database）",
+      "gloss": "乘积量化",
+      "example": "Product quantization splits each embedding into subvectors and replaces them with compact codebook IDs, cutting the index from gigabytes to megabytes at the cost of some recall.",
+      "exampleCn": "乘积量化把每个嵌入切成若干子向量，再用紧凑的码本编号替代，把索引从数 GB 压到数 MB，代价是部分召回率。",
+      "memory": "**记忆锚点**：PQ = 把一句话拆成几个词，每个词不写原文、只写「词典里第几号词」——句子短了几十倍，读时按编号查词典还原；代价是词典里没有的词只能用最接近的代替。**为什么重要**：① 它解释了「上亿向量怎么塞进单机内存」，是向量数据库规模化的关键；② 它把 quantization（已学）、ANN（已学）、vector database（已学）串成完整的存储—检索链。**关键权衡**：① 压缩比 vs 召回损失；② 查表加速 vs 码本训练与内存开销；③ 分布漂移需重训码本。**实践要点**：① m 常取 8 或 16，每段码本大小取 256（正好 1 字节）；② 与 IVF 叠加时先分桶再量化，效果优于单独使用；③ 用真实查询测召回，别只看压缩率。**易混点**：PQ 压缩的是向量表示不是索引结构（那是 HNSW/IVF）；每段独立码本，不是全向量共用一个码本；ADC 查表算的是近似距离，不是精确距离；与 quantization（已学）的标量量化不同，PQ 是「分段 + 码本」的结构化量化。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 4,
+      "word": "volatility smile / skew",
+      "issueNoLocal": 70,
+      "phonetic": "/ˌvɒləˈtɪləti smaɪl/",
+      "pos": "n.",
+      "posRaw": "n.（相关：implied volatility、option premium、strike price、Black-Scholes、moneyness、gamma、put-call parity、realized volatility、volatility surface、tail risk）",
+      "related": [
+        "implied volatility",
+        "option premium",
+        "strike price",
+        "Black-Scholes",
+        "moneyness",
+        "gamma",
+        "put-call parity",
+        "realized volatility",
+        "volatility surface",
+        "tail risk"
+      ],
+      "meaning": "【金融】波动率微笑/偏斜——把同一到期日、不同行权价期权的隐含波动率（implied volatility，已学）画成图，得到的曲线通常呈「两端高、中间低」的微笑状（或单边倾斜的偏斜），直接否定了 Black-Scholes 模型「波动率恒定」的假设。读法：① 横轴是行权价或 moneyness（已学），纵轴是隐含波动率；② 深度实值/虚值期权（两端）隐含波动率高于平值（中间），说明市场愿意为极端行情付更高溢价——即「尾部风险定价」；③ 股票市场常呈「偏斜」（skew）：低行权价的看跌期权波动率明显更高，反映投资者对暴跌的恐惧（crashophobia），故又称「下跌偏斜」；外汇市场更接近对称微笑。与期限结构合起来构成「波动率曲面」（volatility surface）——横轴行权价、纵轴到期日、高度是隐含波动率。实践含义：① 用单一波动率给期权定价会系统性错价，须按 moneyness 取对应波动率；② 偏斜变化（skew 变陡）本身是市场情绪与风险偏好的信号；③ 套利者可据曲面不平坦处寻找相对价值机会。（接续 implied volatility / option premium / moneyness）",
+      "gloss": "波动率微笑/偏斜",
+      "example": "The equity volatility skew steepened as traders bid up out-of-the-money puts, pricing in a sharper downside tail than the flat Black-Scholes assumption would allow.",
+      "exampleCn": "随着交易员抬高虚值看跌期权报价，股票波动率偏斜变陡，计入了比平坦的 Black-Scholes 假设所允许的更陡峭的下行尾部。",
+      "memory": "**记忆锚点**：波动率微笑 = 把不同行权价的期权「市场认为会有多动荡」连成线，结果两端翘起像张嘴笑——市场在为「极端行情」额外买保险，笑的是平静、翘起的是恐惧；股票市场常只有一边翘（怕跌），就成了歪嘴的偏斜。**为什么重要**：① 它是对抗「波动率恒定」这一教科书假设的第一手市场证据，是理解期权定价的门槛；② 它把 implied volatility（已学）、moneyness（已学）、tail risk（已学）串成期权市场的风险定价图景。**关键权衡**：① 平坦假设简单但错价 vs 曲面建模复杂但贴合市场；② 偏斜提供相对价值机会 vs 偏斜本身变化带来风险。**实践要点**：① 读期权报价先看波动率曲面而非单一数字；② 偏斜变陡往往是风险厌恶升温的信号，可当情绪指标；③ 卖期权要警惕偏斜处的尾部风险。**易混点**：隐含波动率来自期权价格反推，不是历史波动率（realized volatility）；微笑描述「同一到期日、不同行权价」的横截面，期限结构描述「不同到期日」；偏斜是微笑的不对称特例，股票市场多见；波动率高不等于看涨，只表示预期波动幅度大。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    },
+    {
+      "no": 5,
+      "word": "put-call parity",
+      "issueNoLocal": 70,
+      "phonetic": "/pʊt kɔːl ˈpærəti/",
+      "pos": "n.",
+      "posRaw": "n.（相关：option premium、strike price、moneyness、implied volatility、arbitrage、call option、put option、risk-free rate、expiration、intrinsic value、synthetic long）",
+      "related": [
+        "option premium",
+        "strike price",
+        "moneyness",
+        "implied volatility",
+        "arbitrage",
+        "call option",
+        "put option",
+        "risk-free rate",
+        "expiration",
+        "intrinsic value",
+        "synthetic long"
+      ],
+      "meaning": "【金融】看跌—看涨平价——欧式期权定价的基本无套利关系，把同一标的、同一行权价、同一到期日的看涨与看跌期权价格绑定在一起：C − P = S − K·e^(−rT)，其中 C/P 是看涨/看跌权利金（option premium，已学），S 是现价，K 是行权价（strike price，已学），r 是无风险利率（risk-free rate，已学），T 是到期时间（expiration，已学）。含义：看涨与看跌不是独立定价的——给定标的价格、行权价与利率，两者的价差就被锁定；若市场报价偏离，就存在无风险套利（arbitrage，已学）机会，交易者的套利行为会把价格拉回平价。直觉推导：①「买看涨 + 卖看跌」的组合，到期 payoff 等于「买入标的 − 支付行权价」，因此两者现在的价格必然等于该组合的现值；② 体现「复制组合等价」思想——两条现金流相同的路径，价格必须相同，否则套利。实践含义：① 是检验期权报价是否合理的快速校验；② 是合成头寸的基础——用「买看涨 + 卖看跌」可复制多头标的（synthetic long）；③ 也是推导其他期权定价模型（如 Black-Scholes）的出发点。局限：严格成立需欧式期权、无分红、无交易成本与摩擦；美式期权因可提前行权，只满足不等式约束。（接续 option premium / strike price / arbitrage）",
+      "gloss": "看跌—看涨平价",
+      "example": "A trader spotted a put-call parity violation and locked in a risk-free profit by buying the cheap call, selling the rich put, and shorting the underlying stock.",
+      "exampleCn": "一名交易员发现看跌—看涨平价被打破，通过买入便宜的看涨、卖出昂贵的看跌并做空标的股票，锁定了无风险利润。",
+      "memory": "**记忆锚点**：put-call parity = 「一份看涨减一份看跌，等价于现在买股票但按行权价延期付款」——两条路走到期时收益一模一样，所以今天的价格也必须一样，不一样就白捡钱（套利）。**为什么重要**：① 它是期权定价的「地基公式」，Black-Scholes 与波动率微笑（本期）都建立在它之上；② 它把 option premium（已学）、strike price（已学）、arbitrage（已学）、risk-free rate（已学）串成一个可验证的关系。**关键权衡**：① 无套利关系严格但依赖假设 vs 现实有分红、交易成本、美式提前行权；② 套利机会存在但稍纵即逝。**实践要点**：① 用平价快速核对券商报价是否合理；② 偏离超交易成本才值得动手；③ 记牢合成多头公式 C − P = S − K·e^(−rT)。**易混点**：平价连接的是同标的、同行权价、同到期日的看涨与看跌，不是不同行权价（那是价差策略）；美式期权不满足严格等式；公式里 S 是现价、K·e^(−rT) 是行权价的现值，别把两者顺序记反；parity 指「等价关系」，不是「看涨看跌价格相等」。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    }
+  ],
+  "summary": [
+    {
+      "no": "1",
+      "word": "inverted file index (IVF)",
+      "phonetic": "/ɪnˈvɜːtɪd faɪl ˈɪndeks/",
+      "domain": "AI",
+      "point": "聚类分桶缩扫描范围，nprobe 调召回—延迟，常配 PQ"
+    },
+    {
+      "no": "2",
+      "word": "hierarchical navigable small world (HNSW)",
+      "phonetic": "/ˌhaɪəˈɑːkɪkl ˈnævɪɡeɪtəbl smɔːl wɜːld/",
+      "domain": "AI",
+      "point": "多层近邻图贪心导航，快且准但吃内存，efSearch 调参"
+    },
+    {
+      "no": "3",
+      "word": "product quantization (PQ)",
+      "phonetic": "/ˈprɒdʌkt ˌkwɒntaɪˈzeɪʃn/",
+      "domain": "AI",
+      "point": "分段各自码本压成短编码，省内存但有损，配 IVF"
+    },
+    {
+      "no": "4",
+      "word": "volatility smile / skew",
+      "phonetic": "/ˌvɒləˈtɪləti smaɪl/",
+      "domain": "金融",
+      "point": "隐含波动率随行权价两端高，股票偏斜怕跌，否定恒定假设"
+    },
+    {
+      "no": "5",
+      "word": "put-call parity",
+      "phonetic": "/pʊt kɔːl ˈpærəti/",
+      "domain": "金融",
+      "point": "C−P=S−K·e^(−rT)，无套利绑定看涨看跌，期权定价地基"
+    }
+  ],
+  "comparisons": [],
+  "progress": [
+    "本期：第 70 期，5 词",
+    "累计：**350 词**（210 AI + 140 金融）",
+    "归档格式：MD 词卡 + KAMI One-Pager PNG + Telegram 推送"
+  ]
+}

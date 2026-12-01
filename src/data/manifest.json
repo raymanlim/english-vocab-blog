@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-11-30T03:39:11.033Z",
+  "generatedAt": "2026-12-01T03:36:59.419Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 69,
-    "days": 68,
-    "words": 345,
-    "ai": 207,
-    "finance": 138,
+    "issues": 70,
+    "days": 69,
+    "words": 350,
+    "ai": 210,
+    "finance": 140,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-12-01",
+      "issueNo": 70,
+      "issueSpan": 1,
+      "issueLabel": "第 70 期",
+      "issueNoLabel": "70",
+      "theme": "近邻检索的「分桶 · 建图 · 压缩」 · 期权定价的「波动率形状 · 平价约束」",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 69 期 345 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "inverted file index (IVF)",
+        "hierarchical navigable small world (HNSW)",
+        "product quantization (PQ)",
+        "volatility smile / skew",
+        "put-call parity"
+      ]
+    },
     {
       "date": "2026-11-30",
       "issueNo": 69,
