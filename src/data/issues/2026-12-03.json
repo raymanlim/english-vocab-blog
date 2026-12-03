@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-03",
+  "issueNo": 71,
+  "issueSpan": 1,
+  "issueLabel": "第 71 期",
+  "issueNoLabel": "71",
+  "theme": "检索精度的「字面 · 融合 · 精排」 · 风险补偿的「信用保险 · 期限溢价」",
+  "themeRaw": "检索精度的「字面 · 融合 · 精排」+ 风险补偿的「信用保险 · 期限溢价」",
+  "note": "本期 5 词（3 AI + 2 金融），已与前 70 期 350 词去重",
+  "title": "每日英语 5 词 · 2026-12-03",
+  "counts": {
+    "ai": 3,
+    "finance": 2,
+    "both": 0,
+    "other": 0
+  },
+  "words": [
+    {
+      "no": 1,
+      "word": "BM25",
+      "issueNoLocal": 71,
+      "phonetic": "/ˌbiː em ˈtwenti faɪv/",
+      "pos": "n.",
+      "posRaw": "n.（相关：sparse retrieval、TF-IDF、inverted index、hybrid search、lexical matching、tokenization、reranking、cross-encoder、recall、keyword search）",
+      "related": [
+        "sparse retrieval",
+        "TF-IDF",
+        "inverted index",
+        "hybrid search",
+        "lexical matching",
+        "tokenization",
+        "reranking",
+        "cross-encoder",
+        "recall",
+        "keyword search"
+      ],
+      "meaning": "【AI】BM25（Best Matching 25）——信息检索中最经典的稀疏（词项匹配）排序函数，是 TF-IDF 的工程化改良版，长期作为搜索引擎与 RAG 混合检索的基线。三个核心机制：① 词频饱和（term frequency saturation）——一个词在文档中出现 10 次并不比出现 3 次相关 3 倍多，用饱和函数压住高频词的过度加权（参数 k1 控制饱和速度）；② 逆文档频率（IDF）——越罕见的词区分度越高，权重越大；③ 文档长度归一化（参数 b，通常 0.75）——长文档天然更容易命中词，需按长度打折。它与稠密检索（embedding + ANN，已学）互补：BM25 精确匹配型号、专有名词、缩写、代码标识符（如 \"HTCC\"、\"HBM3E\"、\"10-K\"），而嵌入模型常在这些「低频但关键」的字符串上失手；反过来 BM25 完全不懂同义改写（\"car\" vs \"automobile\"），因此生产级 RAG 普遍采用混合检索（本期）。局限：无上下文语义、依赖分词质量、对拼写错误不鲁棒。（接续 sparse / tokenization / retrieval-augmented generation (RAG)）",
+      "gloss": "BM25",
+      "example": "BM25 still beats dense retrieval on queries that hinge on exact product codes, because it rewards rare term matches that embeddings tend to blur.",
+      "exampleCn": "对于依赖精确产品型号的查询，BM25 仍优于稠密检索，因为它奖励罕见词项匹配，而嵌入往往把这些信息模糊掉。",
+      "memory": "**记忆锚点**：BM25 = 一块「关键词命中记分牌」，只遵守三条规则：同一个词出现太多次不再加分（饱和）、罕见的词更值钱（IDF）、长文档要打折（长度归一化）。**为什么重要**：① 它是稀疏检索的基线，任何 RAG 检索效果都要先与它对照；② 半导体与金融场景里大量查询是型号与代码（HTCC、HBM3E、10-K），BM25 在这些「精确字符串」上是刚需。**关键权衡**：① 精确匹配强 vs 语义泛化弱；② 零训练成本、可解释 vs 不懂同义改写；③ 效果高度依赖分词器质量。**实践要点**：① k1 常取 1.2–2.0、b 常取 0.75，先用默认值再调；② 中文需可靠分词，英文注意大小写与连字符归一；③ 与向量检索融合时优先用 RRF（见 hybrid search）。**易混点**：BM25 不是神经网络、不产生向量；IDF 是语料级统计量而非模型参数；k1 控制词频饱和、b 控制长度惩罚，勿记反；BM25 是排序函数不是索引结构（索引是倒排索引）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 2,
+      "word": "hybrid search",
+      "issueNoLocal": 71,
+      "phonetic": "/ˈhaɪbrɪd sɜːtʃ/",
+      "pos": "n.",
+      "posRaw": "n.（相关：BM25、dense retrieval、sparse retrieval、embedding、reciprocal rank fusion (RRF)、reranking、cross-encoder、recall、vector database、weighted fusion）",
+      "related": [
+        "BM25",
+        "dense retrieval",
+        "sparse retrieval",
+        "embedding",
+        "reciprocal rank fusion (RRF)",
+        "reranking",
+        "cross-encoder",
+        "recall",
+        "vector database",
+        "weighted fusion"
+      ],
+      "meaning": "【AI】混合检索——同时运行「稀疏词项检索」（BM25，本期）与「稠密向量检索」（embedding + ANN，已学），再把两路结果融合成一份排序，是生产级 RAG 的默认架构。为什么需要两路：稀疏检索擅长精确字符串（型号、缩写、人名、错误码），稠密检索擅长同义改写与跨语言语义；单用任一路都会系统性漏召回——两路的失败模式不相关，融合后召回率（recall）提升显著。融合方式两类：① 分数融合（weighted fusion）——把两路得分归一化后加权求和，问题在于 BM25 分数与余弦相似度量纲不同，归一化方式直接影响结果；② 排名融合（rank fusion）——只用名次不用分数，最常用的是倒数排名融合 RRF：score = Σ 1/(k + rank_i)，k 常取 60，天然免疫量纲差异，鲁棒且几乎免调参。典型链路：混合召回（各取 top-50）→ 融合 → 交叉编码器精排（本期）→ 取 top-5 交给 LLM。代价：两套索引、两次查询、额外融合逻辑，延迟与运维成本上升。（接续 BM25 / embedding / vector database / reranking）",
+      "gloss": "混合检索",
+      "example": "Switching from pure vector search to hybrid search lifted recall on part-number queries from 61% to 89% without retraining any model.",
+      "exampleCn": "从纯向量检索切换到混合检索后，零件编号类查询的召回率从 61% 提升到 89%，且未重训任何模型。",
+      "memory": "**记忆锚点**：hybrid search = 「两个人分头找，再合并名单」——一个只按字面找（BM25），一个懂意思（向量），两人出错的地方不一样，合起来漏的就少。RRF 就是「不看各自打多少分，只看各自排第几」，绕开两种分数无法比较的问题。**为什么重要**：① 它是 RAG 从 demo 走向生产的关键一步，多数「检索不准」靠它解决；② 它把 BM25（本期）、embedding（已学）、vector database（已学）、cross-encoder（本期）串成完整检索栈。**关键权衡**：① 召回提升 vs 延迟与双索引成本；② 分数融合可调但脆弱 vs 排名融合鲁棒但丢失分差信息。**实践要点**：① 默认先用 RRF（k=60），别一上来就调权重；② 两路各召回 30–100 条再融合，只取 10 条融合没有意义；③ 用真实查询集测 recall@k，不要凭感觉。**易混点**：hybrid search 是「两路检索融合」，不是「多个模型集成」；RRF 用名次不用分数；融合结果通常还要过 cross-encoder 精排，两者是不同阶段。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 3,
+      "word": "cross-encoder",
+      "issueNoLocal": 71,
+      "phonetic": "/krɒs ɪnˈkəʊdə/",
+      "pos": "n.",
+      "posRaw": "n.（相关：bi-encoder、reranking、embedding、attention、hybrid search、BM25、relevance scoring、latency、pairwise classification、contrastive learning）",
+      "related": [
+        "bi-encoder",
+        "reranking",
+        "embedding",
+        "attention",
+        "hybrid search",
+        "BM25",
+        "relevance scoring",
+        "latency",
+        "pairwise classification",
+        "contrastive learning"
+      ],
+      "meaning": "【AI】交叉编码器——把「查询」与「候选文档」拼成一个序列一起送入 Transformer，让注意力在两者之间充分交互，直接输出一个相关性分数。与双塔（bi-encoder）的根本区别：bi-encoder 分别编码查询和文档、各自压成一个向量再用余弦相似度比较，因此文档向量可离线预计算、支持 ANN 秒级检索，但两者从未「见过面」，交互信息在压成单向量时已丢失；cross-encoder 让每个 token 都能 attend 到对方的 token，精度显著更高，但无法预计算——每个 (query, doc) 对都要跑一次前向，成本随候选数线性增长。因此标准用法是「两阶段」：先用便宜的召回层（BM25 / 向量 / hybrid，已学/本期）把百万级缩到几十条，再用 cross-encoder 对这几十条精排（reranking，已学）。工程要点：候选数直接决定延迟（50 条 × 每条 512 token 已是可观算力），常配小模型（MiniLM / DeBERTa 量级）或做蒸馏；也可用「晚交互」折中（如 ColBERT 式的 token 级向量匹配）在精度与成本间取平衡。（接续 reranking / embedding / attention）",
+      "gloss": "交叉编码器",
+      "example": "A cross-encoder reranker costs a few extra milliseconds per candidate but consistently outperforms cosine similarity on nuanced relevance judgments.",
+      "exampleCn": "交叉编码器精排每个候选只多花几毫秒，但在细微的相关性判断上稳定优于余弦相似度。",
+      "memory": "**记忆锚点**：bi-encoder = 「两人各自写简历，再比简历像不像」（快，可提前算）；cross-encoder = 「两人当面聊一次」（准，但每对都得聊一遍，聊不起一百万次）。所以标准架构是「先用简历筛出几十人，再安排面谈」。**为什么重要**：① 它解释了 RAG 里「召回」与「精排」为何必须分两阶段；② 它把 embedding（已学）、reranking（已学）、attention（已学）、hybrid search（本期）连成一条完整的检索精度链。**关键权衡**：① 精度高 vs 无法预计算、延迟随候选线性增长；② 大模型更准 vs 成本与显存受限。**实践要点**：① 候选数控制在 20–100，不要把 1000 条直接丢进去；② 精排模型按领域微调，通用模型在专业术语上收益有限；③ 用 NDCG@10 衡量精排收益，别只看准确率。**易混点**：cross-encoder 是模型架构，reranking 是流程阶段——可以用 cross-encoder 做精排，也可用 LLM 做精排；它不是 bi-encoder 的「更大版本」，而是输入结构根本不同（拼接 vs 分离）；精排分数不可跨查询比较，只用于同一查询内排序。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 4,
+      "word": "credit default swap (CDS)",
+      "issueNoLocal": 71,
+      "phonetic": "/ˈkredɪt dɪˈfɔːlt swɒp/",
+      "pos": "n.",
+      "posRaw": "n.（相关：credit spread、default risk、counterparty risk、reference entity、notional、premium leg、protection buyer、recovery rate、credit event、CDS-bond basis）",
+      "related": [
+        "credit spread",
+        "default risk",
+        "counterparty risk",
+        "reference entity",
+        "notional",
+        "premium leg",
+        "protection buyer",
+        "recovery rate",
+        "credit event",
+        "CDS-bond basis"
+      ],
+      "meaning": "【金融】信用违约互换——一种把「违约风险」从一方转移到另一方的信用衍生品，本质是为一只债券或一笔贷款的违约买保险。结构：保护买方（protection buyer）定期向保护卖方支付保费（premium leg，以基点计的年化费率，即 CDS spread）；若参考实体（reference entity，通常是某公司或主权）发生约定的信用事件（credit event：破产、支付违约、债务重组等），卖方须赔付「名义本金（notional，已学）− 违约后回收价值（recovery rate）」。因此 CDS spread 直接反映市场对该主体违约概率的定价：spread 越宽，市场认为违约风险越高。经济含义与用途：① 对冲——债券持有人可买入 CDS 对冲持仓信用风险，而不必卖出债券；② 表达观点——不看多债券也能做空某主体信用；③ 价格发现——CDS 市场通常比现券流动性更好、反应更快，被视为信用风险的实时温度计。关键指标 CDS-bond basis = CDS spread − 现券信用利差，偏离零意味着两个市场定价不一致（源于流动性、回购便利性或基差交易）。2008 年金融危机中，CDS 的对手方风险（counterparty risk）与高杠杆成为核心争议点，此后推行中央清算以降低系统性风险。局限：CDS 定价的是「信用事件」而非「价格下跌」，且始终存在对手方不履约的风险。（接续 credit spread / notional / tail risk）",
+      "gloss": "信用违约互换",
+      "example": "When the issuer's CDS spread widened past 800 basis points, the bond desk treated it as a market verdict on near-term default rather than a liquidity blip.",
+      "exampleCn": "当该发行人的 CDS 利差走阔至 800 个基点以上时，债券交易台将其视为市场对近期违约的裁决，而非一次流动性扰动。",
+      "memory": "**记忆锚点**：CDS = 「给债券买保险」——你每年交保费（spread），一旦发行人违约，保险公司赔你「本金减去残值」。保费越贵，说明市场越认为它会违约。**为什么重要**：① 它是信用风险的可交易价格，比信用评级更实时；② 它把 credit spread（已学）、notional（已学）、tail risk（已学）串成信用风险定价链；③ CDS-bond basis 是跨市场套利与压力监测的经典指标。**关键权衡**：① 对冲灵活、不必卖券 vs 对手方风险；② 价格发现快 vs 压力情境下流动性反而枯竭；③ 中央清算降低系统性风险但抬高保证金压力。**实践要点**：① 看 spread 变化的速度与幅度，不只看绝对水平；② 关注 CDS-bond basis 的异常偏离；③ 单名 CDS 与指数 CDS（CDX、iTraxx）用途不同，前者针对单一主体。**易混点**：CDS 保的是「信用事件」不是「价格」；保护买方是「买保险的人」，而买 CDS 等于看空该主体信用；spread 单位是基点不是百分比；CDS 不是债券，不产生利息收入。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    },
+    {
+      "no": 5,
+      "word": "term premium",
+      "issueNoLocal": 71,
+      "phonetic": "/tɜːm ˈpriːmiəm/",
+      "pos": "n.",
+      "posRaw": "n.（相关：yield curve、risk-free rate、duration、breakeven inflation、real yield、expectations hypothesis、convexity、quantitative easing、balance sheet、liquidity premium）",
+      "related": [
+        "yield curve",
+        "risk-free rate",
+        "duration",
+        "breakeven inflation",
+        "real yield",
+        "expectations hypothesis",
+        "convexity",
+        "quantitative easing",
+        "balance sheet",
+        "liquidity premium"
+      ],
+      "meaning": "【金融】期限溢价——长期国债收益率中，超出「未来短期利率预期路径」的那部分补偿，即投资者持有长久期债券所要求的额外回报。分解式：长期名义收益率 ≈ 预期未来短期实际利率路径 + 预期通胀（breakeven inflation）+ 期限溢价。为何存在：① 久期风险（duration，已学）——长债价格对利率变化更敏感，持有人要求补偿；② 通胀不确定性——远期通胀越难预测，溢价越高；③ 供需与流动性——国债发行量、央行买卖（QE/QT）、养老金与保险的刚性配置需求都会推动溢价变化。与「预期假说」（expectations hypothesis）的对照：该假说认为长期利率纯粹是未来短期利率预期的平均、期限溢价为零，实证上长期不成立。实践含义：① 收益率曲线变陡，可能来自「降息预期」也可能来自「期限溢价上升」，两者对资产的含义截然不同——前者利好风险资产，后者常伴随财政可持续性担忧与估值压制；② 期限溢价是长端利率中不可直接观测的部分，需用模型（如 ACM 模型）估计；③ 它是股债估值的关键折现率分量，也是 QE/QT 发挥作用的主要渠道之一（QE 压溢价、QT 抬溢价）。2020 年代后期美国长端利率上行中，期限溢价的回升被广泛视为重要驱动，而非单纯的通胀预期。（接续 yield curve / duration / risk-free rate）",
+      "gloss": "期限溢价",
+      "example": "Much of the rise in the 10-year yield came from a rebuilding term premium rather than higher inflation expectations, which is a far less comfortable signal for equity valuations.",
+      "exampleCn": "10 年期收益率的上升很大一部分来自期限溢价的重建而非通胀预期走高，这对股票估值而言是远不舒适的信号。",
+      "memory": "**记忆锚点**：term premium = 「借钱给政府十年的『熬夜费』」——你不仅要补偿预期中的利息与通胀，还要为「这十年世事难料、钱被锁死」额外收一笔风险费。**为什么重要**：① 长端利率 = 短端预期 + 通胀预期 + 期限溢价，分不清这三者就会误读行情；② 它把 yield curve（已学）、duration（已学）、risk-free rate（已学）串成利率分解框架；③ 它是股债折现率的共同分母。**关键权衡**：① 曲线陡峭化若源于增长/降息预期属利好 vs 若源于财政风险与溢价上升则压制估值；② QE 压溢价托估值 vs QT 抬溢价。**实践要点**：① 别把长端上行一律解读为「通胀」；② 关注财政部发行结构与拍卖尾部利差；③ 用 ACM 等模型看溢价估计，而非只看名义收益率。**易混点**：期限溢价 ≠ 信用溢价（后者补偿违约风险）；≠ 流动性溢价（相关但概念不同）；期限溢价不可直接观测，是模型残差；breakeven inflation 是「通胀补偿」，不含久期风险补偿。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    }
+  ],
+  "summary": [
+    {
+      "no": "1",
+      "word": "BM25",
+      "phonetic": "/ˌbiː em ˈtwenti faɪv/",
+      "domain": "AI",
+      "point": "词频饱和 + IDF + 长度归一化，精确字符串检索基线"
+    },
+    {
+      "no": "2",
+      "word": "hybrid search",
+      "phonetic": "/ˈhaɪbrɪd sɜːtʃ/",
+      "domain": "AI",
+      "point": "稀疏 + 稠密双路召回，RRF 排名融合，补足漏召回"
+    },
+    {
+      "no": "3",
+      "word": "cross-encoder",
+      "phonetic": "/krɒs ɪnˈkəʊdə/",
+      "domain": "AI",
+      "point": "查询文档联合编码，精度高但不可预计算，只做精排"
+    },
+    {
+      "no": "4",
+      "word": "credit default swap (CDS)",
+      "phonetic": "/ˈkredɪt dɪˈfɔːlt swɒp/",
+      "domain": "金融",
+      "point": "违约保险，spread 即违约概率定价，注意对手方风险"
+    },
+    {
+      "no": "5",
+      "word": "term premium",
+      "phonetic": "/tɜːm ˈpriːmiəm/",
+      "domain": "金融",
+      "point": "长端利率中久期风险补偿，区分降息预期与财政担忧"
+    }
+  ],
+  "comparisons": [],
+  "progress": [
+    "本期：第 71 期，5 词",
+    "累计：**355 词**（213 AI + 142 金融）",
+    "归档格式：MD 词卡 + KAMI One-Pager PNG + Telegram 推送"
+  ]
+}

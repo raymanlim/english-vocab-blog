@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-12-01T03:36:59.419Z",
+  "generatedAt": "2026-12-03T03:44:42.456Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 70,
-    "days": 69,
-    "words": 350,
-    "ai": 210,
-    "finance": 140,
+    "issues": 71,
+    "days": 70,
+    "words": 355,
+    "ai": 213,
+    "finance": 142,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-12-03",
+      "issueNo": 71,
+      "issueSpan": 1,
+      "issueLabel": "第 71 期",
+      "issueNoLabel": "71",
+      "theme": "检索精度的「字面 · 融合 · 精排」 · 风险补偿的「信用保险 · 期限溢价」",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 70 期 350 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "BM25",
+        "hybrid search",
+        "cross-encoder",
+        "credit default swap (CDS)",
+        "term premium"
+      ]
+    },
     {
       "date": "2026-12-01",
       "issueNo": 70,
