@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-12-03T03:44:42.456Z",
+  "generatedAt": "2026-12-04T03:37:53.716Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 71,
-    "days": 70,
-    "words": 355,
-    "ai": 213,
-    "finance": 142,
+    "issues": 72,
+    "days": 71,
+    "words": 360,
+    "ai": 216,
+    "finance": 144,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-12-04",
+      "issueNo": 72,
+      "issueSpan": 1,
+      "issueLabel": "第 72 期",
+      "issueNoLabel": "72",
+      "theme": "检索与生成的「评测尺度」 · 商品期货的「期限结构」",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 71 期 355 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "NDCG",
+        "faithfulness",
+        "context rot",
+        "contango",
+        "roll yield"
+      ]
+    },
     {
       "date": "2026-12-03",
       "issueNo": 71,

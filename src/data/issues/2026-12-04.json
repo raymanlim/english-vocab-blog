@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-04",
+  "issueNo": 72,
+  "issueSpan": 1,
+  "issueLabel": "第 72 期",
+  "issueNoLabel": "72",
+  "theme": "检索与生成的「评测尺度」 · 商品期货的「期限结构」",
+  "themeRaw": "检索与生成的「评测尺度」+ 商品期货的「期限结构」",
+  "note": "本期 5 词（3 AI + 2 金融），已与前 71 期 355 词去重",
+  "title": "每日英语 5 词 · 2026-12-04",
+  "counts": {
+    "ai": 3,
+    "finance": 2,
+    "both": 0,
+    "other": 0
+  },
+  "words": [
+    {
+      "no": 1,
+      "word": "NDCG",
+      "issueNoLocal": 72,
+      "phonetic": "/ˌen diː siː ˈdʒiː/",
+      "pos": "n.",
+      "posRaw": "n.（相关：recall@k、MRR、MAP、precision、ranking、relevance grade、discount、ideal ranking、reranking、offline evaluation）",
+      "related": [
+        "recall@k",
+        "MRR",
+        "MAP",
+        "precision",
+        "ranking",
+        "relevance grade",
+        "discount",
+        "ideal ranking",
+        "reranking",
+        "offline evaluation"
+      ],
+      "meaning": "【AI】归一化折损累计增益（Normalized Discounted Cumulative Gain）——信息检索与推荐系统中最主流的「排序质量」指标，回答的是「好结果有没有排在前面」，而不是「好结果有没有被找出来」。三个构件：① **增益（gain）**——每条结果按其相关性等级（如 0/1/2/3 分级，而非简单的相关/不相关）折算成分数，常用 2^rel − 1；② **折损（discount）**——排位越靠后，贡献按 1/log₂(rank+1) 递减，因为用户几乎只看前几条；③ **归一化（normalized）**——把实际排序的 DCG 除以「理想排序（ideal ranking）的 DCG」，得到 0–1 之间的分数，使不同查询、不同结果数量的分数可比较。常见形式 NDCG@k（只算前 k 条）。它弥补了 recall@k 与 precision 的盲区：把最相关的那条从第 1 位挪到第 8 位，recall 与 precision 完全不变，NDCG 却会明显下降。因此在 RAG 的精排（reranking）环节，NDCG@10 几乎是标准验收指标。（接续 reranking / recall / precision / hybrid search）",
+      "gloss": "归一化折损累计增益",
+      "example": "The reranker added only 3 points of recall@50 but 11 points of NDCG@10, which is what actually moved the answer quality.",
+      "exampleCn": "这个精排模型只把 recall@50 提升了 3 个点，却把 NDCG@10 提升了 11 个点，而后者才是真正改善答案质量的部分。",
+      "memory": "**记忆锚点**：NDCG = 「给排序打分，越靠前越值钱，最后按满分折算成百分比」。想象老师批改一份「重要性排序作业」：排对的加分，但排在第 1 位的加得最多、第 10 位几乎不加；再拿你的得分除以「标准答案的得分」，就是你这次的 NDCG。**为什么重要**：① 召回类指标只管「有没有捞到」，NDCG 管「有没有排对」，而 RAG 的答案质量高度依赖前 3–5 条；② 它是精排（reranking）环节唯一被广泛接受的量化验收标准；③ 它把 recall、precision、ranking 三个概念区分开。**关键权衡**：① 分级相关性更贴近真实体验 vs 需要人工标注相关性等级，成本高；② NDCG@10 反映用户体验 vs 完全忽略第 11 条之后的长尾召回；③ 归一化让分数可跨查询平均 vs 掩盖了单查询的极端失败。**实践要点**：① 明确写清是 NDCG@几，不写 @k 的 NDCG 没有可比性；② 标注用 3–4 级相关性即可，级数过多边际收益很低；③ 与 recall@k 一起看——召回层没捞到的，精排再好也救不回来。**易混点**：NDCG 不是准确率，不看「对错」只看「排序好坏」；折损是 log 型而非线性；理想排序是「按真实相关性重排」而非「按模型分数重排」；MRR 只看第一条相关结果的位置，NDCG 看整体排序。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 2,
+      "word": "faithfulness",
+      "issueNoLocal": 72,
+      "phonetic": "/ˈfeɪθfəlnəs/",
+      "pos": "n.",
+      "posRaw": "n.（相关：grounding、hallucination、attribution、citation、context precision、RAG triad、answer relevance、evaluation、verifiability、source document）",
+      "related": [
+        "grounding",
+        "hallucination",
+        "attribution",
+        "citation",
+        "context precision",
+        "RAG triad",
+        "answer relevance",
+        "evaluation",
+        "verifiability",
+        "source document"
+      ],
+      "meaning": "【AI】忠实度——衡量模型输出是否「只依据给定上下文」作答、且每一句都能在检索到的原文中找到支撑的指标，是 RAG 系统三大核心评估维度之一（另两个是上下文相关性 context relevance 与答案相关性 answer relevance，合称 RAG triad）。它与「正确性（correctness）」不是一回事：一个答案可以在事实上正确，却完全没有依据检索到的文档（模型凭记忆作答），这种在 RAG 语境下仍算低忠实度，因为系统无法被审计、也无法随知识库更新而更新；反过来，忠实度高的答案也可能因为检索到的文档本身是错的而给出错误结论——那属于检索层或数据层的问题。工程上通常拆成两个可测的子问题：① **归因（attribution）**——每个论断能否定位到具体来源片段（citation / span-level grounding）；② **蕴含（entailment）**——来源片段是否真的逻辑蕴含该论断（常用 NLI 模型或 LLM 判定）。降低不忠实输出的手段：收紧系统提示（只允许依据上下文）、要求逐句引用、降低 temperature、对无支撑论断做后置校验（verifier，已学）。在受监管行业（金融、医疗、法务）里，faithfulness 往往是上线的一票否决项。（接续 grounding / hallucination / verifier / eval）",
+      "gloss": "忠实度",
+      "example": "The model scored 92% on answer correctness but only 64% on faithfulness, meaning a third of its claims could not be traced back to any retrieved passage.",
+      "exampleCn": "该模型答案正确率 92%，但忠实度仅 64%，意味着三分之一的论断无法追溯到任何检索到的段落。",
+      "memory": "**记忆锚点**：faithfulness = 「有没有照着材料答题」。考试里老师给你一篇阅读材料出题，你答对了但全凭常识、材料里根本没写——分数可能给，但「依据材料作答」这一项是零分。**为什么重要**：① 它把 hallucination（已学）从「感觉不准」变成「可量化、可归因」；② 它决定了系统能否被审计，这是 B 端落地的硬门槛；③ 它把 grounding（已学）、attribution、citation、verifier（已学）串成一条「可信度工程」链。**关键权衡**：① 高忠实度要求严格贴材料 vs 会牺牲回答的完整性与流畅度（模型不敢推断）；② 逐句引用提升可审计性 vs 显著增加输出长度与延迟；③ 用 LLM 做裁判成本低但自身也可能误判，人工抽检准但不可规模化。**实践要点**：① 分开测「检索到的上下文是否相关」与「答案是否忠于上下文」，否则无法定位问题在检索层还是生成层；② 用 span 级引用而非文末笼统列参考文献；③ 对数字、日期、专有名词单独设校验规则，这些是最容易被编造的部分。**易混点**：faithfulness ≠ correctness（忠于材料不等于材料本身正确）；≠ accuracy（准确率是结果对错，忠实度是依据来源）；grounding 是「有依据」的状态，faithfulness 是「有依据」的程度度量；忠实度高不代表答案有用（可能只是复述原文）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 3,
+      "word": "context rot",
+      "issueNoLocal": 72,
+      "phonetic": "/ˈkɒntekst rɒt/",
+      "pos": "n.",
+      "posRaw": "n.（相关：long context、lost in the middle、needle-in-a-haystack、context window、attention dilution、context engineering、retrieval、compaction、distractor、degradation）",
+      "related": [
+        "long context",
+        "lost in the middle",
+        "needle-in-a-haystack",
+        "context window",
+        "attention dilution",
+        "context engineering",
+        "retrieval",
+        "compaction",
+        "distractor",
+        "degradation"
+      ],
+      "meaning": "【AI】上下文腐化——指输入上下文越长，模型对其中信息的利用效率反而系统性下降的现象：不是「装不下」，而是「装下了却用不好」。表现：① 关键信息位于长上下文中段时最易被忽略（与 lost in the middle，已学，同源）；② 上下文中混入大量语义相近的干扰段落（distractor）时，模型会把不同来源的事实拼接、混淆归属；③ 指令跟随能力随长度衰减——长上下文里的格式要求、否定约束（「不要提及 X」）更容易被违反；④ 多轮对话中早期约定被后期内容「冲淡」。成因解释：注意力资源被稀释（softmax 需在更多 token 上分配权重）、训练分布以短文本为主导致长距依赖欠拟合、位置编码在超长序列上的外推误差。工程应对：① **检索优先于塞满**——用 RAG 精准取 3–8 个片段，胜过把 100 页文档整篇塞进去；② **上下文压缩（compaction，已学）**——定期把历史摘要化；③ **结构化与重排**——把最关键信息放在开头或结尾，明确分段与标注来源；④ **分区隔离**——不同来源用清晰分隔符与标签包裹，降低归属混淆。核心认知：上下文窗口的「标称长度」与「有效利用长度」是两个不同的量，评测长上下文能力必须用多针、多跳、干扰项并存的测试，而非单针检索。（接续 long context / lost in the middle / context compaction / context engineering）",
+      "gloss": "上下文腐化",
+      "example": "Doubling the retrieved context from 8k to 32k tokens lowered answer accuracy by 9 points — a textbook case of context rot rather than a recall problem.",
+      "exampleCn": "把检索上下文从 8k 翻倍到 32k token，答案准确率反而下降 9 个点——这是典型的上下文腐化，而不是召回问题。",
+      "memory": "**记忆锚点**：context rot = 「冰箱塞太满，反而找不到东西」。不是冰箱不够大（窗口装得下），而是塞满之后每样东西都被挤到看不见的角落，还容易拿错。**为什么重要**：① 它直接推翻「上下文越长越好」的直觉，是当前上下文工程（已学）的核心命题；② 它解释了为什么很多团队上了 1M 窗口后效果反而变差；③ 它把 long context（已学）、lost in the middle（已学）、retrieval（已学）、compaction（已学）串成一个「有效上下文管理」框架。**关键权衡**：① 塞满上下文省去检索工程 vs 引入腐化与成本；② 压缩历史降低 token 消耗 vs 丢失细节；③ 严格隔离来源降低混淆 vs 增加提示复杂度。**实践要点**：① 先做消融——把上下文从 32k 砍到 8k 看指标是否上升，上升就说明有腐化；② 关键约束（格式、禁止项）重复放在开头和结尾；③ 评测用多针 + 干扰项，单针 needle-in-a-haystack 通过率高会给你虚假信心。**易混点**：context rot ≠ 超出窗口被截断（那是硬失败，这是软退化）；≠ 单纯的成本问题；lost in the middle 是 context rot 的一种具体表现（位置效应），不是同义词；窗口标称长度 ≠ 有效利用长度。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 4,
+      "word": "contango",
+      "issueNoLocal": 72,
+      "phonetic": "/kənˈtæŋɡəʊ/",
+      "pos": "n.",
+      "posRaw": "n.（相关：backwardation、futures curve、roll yield、spot price、forward、term structure、storage cost、convenience yield、carry、hedging pressure）",
+      "related": [
+        "backwardation",
+        "futures curve",
+        "roll yield",
+        "spot price",
+        "forward",
+        "term structure",
+        "storage cost",
+        "convenience yield",
+        "carry",
+        "hedging pressure"
+      ],
+      "meaning": "【金融】期货升水／正向市场——商品期货期限结构的一种形态：**远月合约价格高于近月合约价格**，即期货曲线向上倾斜。理论锚点是「持有成本模型」：期货价格 ≈ 现货价格 + 仓储费 + 保险费 + 资金占用利息 − 便利收益（convenience yield，即持有实物带来的「随时可用」价值）。正常储存充足的商品（原油、铜、多数农产品）天然处于 contango，因为远期交割要多承担几个月的仓储与资金成本。反面是 **backwardation（现货升水／反向市场）**：近月高于远月，曲线向下倾斜，通常意味着现货紧缺、便利收益高企（如供应中断、库存见底），是商品市场最强烈的紧缺信号。对交易者的实际含义：① **持有成本**——contango 下做多期货，即使现货价格不动，合约到期换月时也要「高买低卖」，产生负的 roll yield（本期）；② **信号解读**——深度 contango 常反映库存过剩或需求疲弱（如 2020 年 4 月 WTI 原油期货出现负价格，正是储运能力耗尽的极端 contango）；backwardation 则常出现在供给冲击中；③ **套利边界**——contango 的斜率若超过实际持有成本，就出现「买现货、卖期货」的现金套利（cash-and-carry arbitrage），套利力量会把曲线拉回成本线。注意 contango 描述的是**结构**而非价格方向：曲线向上不代表价格会涨。（接续 futures / term structure / storage cost）",
+      "gloss": "期货升水／正向市场",
+      "example": "The curve flipped into steep contango, signalling that inventories were building faster than the market could absorb them.",
+      "exampleCn": "曲线转为深度升水结构，表明库存累积速度快于市场消化能力。",
+      "memory": "**记忆锚点**：contango = 「远期的货更贵」——因为要多付几个月的仓库租金和利息。想象你订明年的货：卖家要替你保管一年，当然加价。反过来 backwardation = 「现在就要，加钱」——现货紧缺时，近月的货反而更贵。**为什么重要**：① 它是商品定价的基础结构，直接决定套保成本与库存策略；② 对材料贸易尤其关键——判断客户是「囤货」还是「去库」，看曲线形态比看单点价格更可靠；③ 它把 spot、forward、storage cost、convenience yield、roll yield（本期）串成完整的商品定价框架。**关键权衡**：① contango 下长期做多期货会被换月成本持续侵蚀 vs backwardation 下做多可享受正展期收益；② 深度 contango 常是过剩信号 vs 也可能是低利率环境下持有成本的自然结果；③ 用期货套保锁定价格 vs 承担换月基差风险。**实践要点**：① 看曲线斜率与持有成本的关系，超过成本线才有套利空间；② 关注近月合约的「挤仓」与交割月效应，近月常出现结构突变；③ 分析库存数据（如 LME、EIA）与曲线形态互相印证。**易混点**：contango ≠ 价格上涨（是结构不是方向）；≠ 溢价（premium）——premium 是相对现货的溢价，contango 是跨期结构；仓储成本上升会加深 contango，但便利收益上升会推动向 backwardation 转变；contango 的英文重音在第二音节 /kənˈtæŋɡəʊ/。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    },
+    {
+      "no": 5,
+      "word": "roll yield",
+      "issueNoLocal": 72,
+      "phonetic": "/rəʊl jiːld/",
+      "pos": "n.",
+      "posRaw": "n.（相关：contango、backwardation、futures curve、rollover、expiry、spot price、carry、hedging cost、total return、basis）",
+      "related": [
+        "contango",
+        "backwardation",
+        "futures curve",
+        "rollover",
+        "expiry",
+        "spot price",
+        "carry",
+        "hedging cost",
+        "total return",
+        "basis"
+      ],
+      "meaning": "【金融】展期收益——持有期货合约并到期换月（rollover）时，因近月与远月价格不同而产生的隐含收益或成本，是商品期货「总收益」中除价格涨跌之外的第二个来源。计算逻辑：换月时卖出即将到期的近月合约、买入远月合约；若远月价格高于近月（contango，本期），则是「低价卖、高价买」，产生**负展期收益**（也称 roll cost）；若远月低于近月（backwardation），则「高价卖、低价买」，产生**正展期收益**。近似公式：年化 roll yield ≈ (近月价 − 远月价) / 远月价 × (12 / 合约间隔月数)。为何重要：① 长期持有商品 ETF 或期货多头的实际回报 = 现货涨跌 + 展期收益 + 保证金利息，在深度 contango 的市场里，展期成本可能吞掉全部现货涨幅——这正是许多商品 ETF 长期跑输现货指数的根本原因（如原油 ETF 在 2020 年 contango 中的巨额损耗）；② 对套保者而言，roll yield 就是套保的隐性成本，决定「用期货锁价」到底划不划算；③ 它是 carry 策略在商品市场的具体形式：做多 backwardation 品种、做空 contango 品种，赚取结构性展期收益，而非赌方向。要点：roll yield 与价格方向无关，是曲线的几何性质；曲线越陡、换月越频繁，影响越大。（接续 contango / backwardation / carry trade / futures）",
+      "gloss": "展期收益",
+      "example": "The fund tracked crude prices almost perfectly over the year yet still lost 18%, because rolling a steep contango curve bled roll yield every single month.",
+      "exampleCn": "该基金全年对油价的跟踪几乎完美，却仍亏损 18%，因为在深度升水曲线上每月换月都在流失展期收益。",
+      "memory": "**记忆锚点**：roll yield = 「换合约时被收的『过路费』（或收到的补贴）」。升水市场（contango）里，你每次都得「便宜卖出快到期的、贵买远期的」，月月交费；贴水市场（backwardation）里反过来，月月收钱。**为什么重要**：① 它解释了「为什么油价涨了、原油基金却没赚钱」这类最常见的困惑；② 它是套保成本的核心构成，材料贸易锁价决策必须算进去；③ 它把 contango（本期）、backwardation、carry trade（已学）、futures 串成商品收益分解框架。**关键权衡**：① 期货流动性好、保证金效率高 vs 承担展期成本；② 用远月合约减少换月频率 vs 远月流动性差、买卖价差宽；③ 做多 contango 品种博价格反弹 vs 结构性负 carry 持续侵蚀。**实践要点**：① 计算年化 roll yield 再与预期价格涨幅比较，前者吃掉后者就别做；② 选择换月规则透明的产品，避免在近月流动性最差时换月；③ 把「现货收益 + roll yield + 抵押品利息」三项拆开归因，别把结构性亏损误判为择时失误。**易混点**：roll yield ≠ 分红/利息（它不来自现金流，来自曲线形状）；≠ 已实现盈亏（是持有期间的隐含成本）；负 roll yield 不等于价格会跌；contango 是曲线形态，roll yield 是该形态对持有人的经济后果——一个是「形状」，一个是「代价」。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    }
+  ],
+  "summary": [
+    {
+      "no": "1",
+      "word": "NDCG",
+      "phonetic": "/ˌen diː siː ˈdʒiː/",
+      "domain": "AI",
+      "point": "排序质量指标，越靠前权重越高，归一化后 0–1 可跨查询比较"
+    },
+    {
+      "no": "2",
+      "word": "faithfulness",
+      "phonetic": "/ˈfeɪθfəlnəs/",
+      "domain": "AI",
+      "point": "答案是否只依据检索上下文，可审计性的硬指标，≠ 正确性"
+    },
+    {
+      "no": "3",
+      "word": "context rot",
+      "phonetic": "/ˈkɒntekst rɒt/",
+      "domain": "AI",
+      "point": "上下文越长利用效率越差，塞满不如精准检索"
+    },
+    {
+      "no": "4",
+      "word": "contango",
+      "phonetic": "/kənˈtæŋɡəʊ/",
+      "domain": "金融",
+      "point": "远月贵于近月，持有成本结构，深度升水常意味过剩"
+    },
+    {
+      "no": "5",
+      "word": "roll yield",
+      "phonetic": "/rəʊl jiːld/",
+      "domain": "金融",
+      "point": "换月产生的隐含收益/成本，负展期可吞掉全部现货涨幅"
+    }
+  ],
+  "comparisons": [],
+  "progress": [
+    "本期：第 72 期，5 词",
+    "累计：**360 词**（216 AI + 144 金融）",
+    "归档格式：MD 词卡 + KAMI One-Pager PNG + Telegram 推送"
+  ]
+}
