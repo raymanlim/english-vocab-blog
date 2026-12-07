@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-07",
+  "issueNo": 73,
+  "issueSpan": 1,
+  "issueLabel": "第 73 期",
+  "issueNoLabel": "73",
+  "theme": "AI 的三重边界——权限、世界、数据 · 套保的残余风险与订单可见度",
+  "themeRaw": "AI 的三重边界——权限、世界、数据 + 套保的残余风险与订单可见度",
+  "note": "本期 5 词（3 AI + 2 金融），已与前 72 期 360 词去重",
+  "title": "每日英语 5 词 · 2026-12-07",
+  "counts": {
+    "ai": 3,
+    "finance": 2,
+    "both": 0,
+    "other": 0
+  },
+  "words": [
+    {
+      "no": 1,
+      "word": "instruction hierarchy",
+      "issueNoLocal": 73,
+      "phonetic": "/ɪnˈstrʌkʃn ˈhaɪərɑːki/",
+      "pos": "n.",
+      "posRaw": "n.（相关：system prompt、prompt injection、jailbreak、privilege level、guardrail、conflict resolution、developer message、tool output、prompt leakage、least privilege、defense in depth）",
+      "related": [
+        "system prompt",
+        "prompt injection",
+        "jailbreak",
+        "privilege level",
+        "guardrail",
+        "conflict resolution",
+        "developer message",
+        "tool output",
+        "prompt leakage",
+        "least privilege",
+        "defense in depth"
+      ],
+      "meaning": "【AI】指令层级——大模型面对「多条互相冲突的指令」时依据的一套优先级排序：系统/平台指令 > 开发者指令 > 用户指令 > 工具返回与外部内容（网页、文档、邮件、检索片段）。核心机制：训练阶段用「特权指令」样本教会模型，当低层级内容要求它违反高层级规则时应予忽略；推理阶段把高优先级文本标记为受信任、把外部内容标记为不可信数据。它直指 prompt injection（已学）的根本成因——模型原本对所有 token 一视同仁，无法分辨「谁在说话」。为什么重要：① 这是少数能在架构层面（而非靠关键词过滤打补丁）缓解注入的思路；② 它决定 agent 能否安全地读网页、读邮件、调用工具，因为工具返回的内容天然构成攻击面；③ 它是操作系统权限模型在语言层的类比：OS 靠 ring 0 / ring 3 隔离，LLM 靠指令层级隔离。工程实践：① 外部内容用明确分隔符包裹并标注「以下为不可信数据」；② 高风险动作（转账、删除、外发邮件）走独立策略层拦截或要求二次确认，不完全依赖模型自觉；③ 用「指令冲突」样本做红队测试。已知局限：并非硬保证——长上下文稀释、强诱导、编码混淆（base64、翻译绕过、分片拼接）仍可击穿，因此业界共识是纵深防御：层级 + 输入过滤 + 输出校验 + 最小权限。（接续 prompt injection / jailbreak / guardrail / red teaming）",
+      "gloss": "指令层级",
+      "example": "Adding an explicit instruction hierarchy cut successful prompt injections from 34% to 6%, but the team still gated every outbound email behind human approval.",
+      "exampleCn": "引入显式指令层级后，提示注入成功率从 34% 降至 6%，但团队仍把每一封外发邮件置于人工审批之后。",
+      "memory": "**记忆锚点**：instruction hierarchy = 「家里规矩有优先级」——法律 > 家规 > 来做客的朋友说的话。朋友让你把家里东西搬走，你不会照办，因为你清楚「谁的话更算数」。**为什么重要**：① 模型天然不区分说话人，这是注入攻击的根；② agent 一旦能读外部内容，工具返回就是攻击入口；③ 它把安全从「过滤坏词」升级为「结构化权限隔离」。**关键权衡**：① 严格分层提升安全 vs 过度限制会让模型对合法指令也迟疑（过度拒答）；② 强制二次确认降低自动化程度 vs 换来不可逆动作的安全；③ 训练期注入层级数据成本高 vs 仅靠提示词约束，绕过率仍高。**实践要点**：① 外部内容一律包裹 + 标注不可信；② 不可逆动作必须由独立策略层拦截，不交给模型判断；③ 红队测试要覆盖编码混淆与多语言绕过。**易混点**：instruction hierarchy ≠ system prompt（已学）——后者是「内容」，前者是「冲突时的裁决规则」；≠ 权限系统（那是工程侧强制，层级只是模型侧倾向）；层级是软约束，不能当作安全边界使用。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 2,
+      "word": "world model",
+      "issueNoLocal": 73,
+      "phonetic": "/wɜːld ˈmɒdl/",
+      "pos": "n.",
+      "posRaw": "n.（相关：diffusion、autoregressive、latent space、rollout、physical prior、video generation、model-based RL、action-conditioned、object permanence、embodied AI、sim-to-real）",
+      "related": [
+        "diffusion",
+        "autoregressive",
+        "latent space",
+        "rollout",
+        "physical prior",
+        "video generation",
+        "model-based RL",
+        "action-conditioned",
+        "object permanence",
+        "embodied AI",
+        "sim-to-real"
+      ],
+      "meaning": "【AI】世界模型——模型在内部构建的「环境如何随时间演化」的压缩表征，能依据当前状态与动作预测后续（乃至多步）状态。与视频生成的关键区别在优化目标：视频生成优化「看起来像」，世界模型优化「推演得对」——即在给定动作下预测物理上会发生什么，并保持长时一致性（物体被遮挡后仍存在、不会凭空消失、因果顺序不乱）。技术路线三条：① **隐空间预测**——在 latent 中做 rollout，计算便宜；② **视频式生成**——用扩散或自回归直接生成未来帧，直观可展示；③ **混合式**——生成可交互仿真环境供 agent 训练。为什么重要：① 它是「让 agent 在仿真中试错」的前提，绕开真实世界试错的高成本与高风险；② 它可能改变训练数据的来源结构——从「爬互联网文本」转向「自造可交互经验」，这正是应对 data wall（本期）的一条路径；③ 机器人、自动驾驶、游戏、科学仿真都依赖它。当前瓶颈：刚体、流体、接触等物理常识仍不可靠；长时一致性随推演步数快速衰减；评测缺乏统一基准，「生成得像」与「预测得准」常被混为一谈。商业上须警惕：演示视频的说服力远高于其真实预测能力，看 demo 不等于看能力。（接续 diffusion / autoregressive / latent / data wall）",
+      "gloss": "世界模型",
+      "example": "The demo looked stunning, but the world model lost object permanence after four seconds, which makes it useless as a training environment for manipulation.",
+      "exampleCn": "演示效果惊艳，但这个世界模型在四秒后就丢失了客体永久性，这使它无法用作操作任务的训练环境。",
+      "memory": "**记忆锚点**：world model = 「在脑子里预演」——棋手落子前先在脑中推演十步，不必真下。模型若能在内部预演「我推这个杯子，它会倒」，就能不冒风险地学。**为什么重要**：① agent 要可靠，必须具备「先想后做」的能力，而「想」的前提是有可推演的世界表征；② 它把训练数据从「人类写过的文本」扩展到「自造的经验」，直指数据枯竭；③ 它是具身智能与自动驾驶的核心基础设施。**关键权衡**：① 隐空间预测计算便宜 vs 难以可视化验证；② 视频生成直观、利于传播 vs 容易「画面漂亮但物理错」；③ 高保真仿真提升迁移效果 vs 构建成本极高且存在 sim-to-real gap。**实践要点**：① 评测要看多步 rollout 的一致性，而非单帧质量；② 严格区分「生成」与「预测」两类指标；③ 确认是否支持动作条件（action-conditioned），否则无法用于规划。**易混点**：world model ≠ 视频生成模型（预测 vs 逼真，目标不同）；≠ 数字孪生（后者基于物理方程而非学习）；≠ 大语言模型的世界知识（那是静态事实，不含「动作—后果」的因果推演）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 3,
+      "word": "data wall",
+      "issueNoLocal": 73,
+      "phonetic": "/ˈdeɪtə wɔːl/",
+      "pos": "n.",
+      "posRaw": "n.（相关：scaling law、data exhaustion、high-quality data、data mixture、synthetic data、data contamination、model collapse、compute-optimal、post-training、test-time compute、licensing）",
+      "related": [
+        "scaling law",
+        "data exhaustion",
+        "high-quality data",
+        "data mixture",
+        "synthetic data",
+        "data contamination",
+        "model collapse",
+        "compute-optimal",
+        "post-training",
+        "test-time compute",
+        "licensing"
+      ],
+      "meaning": "【AI】数据墙——指可用于预训练的高质量人类文本接近耗尽、使「继续堆数据」这条 scaling 路径遭遇硬约束的现象与判断。逻辑链：scaling law（已学）表明能力随数据量与算力按幂律提升 → 但互联网高质量文本（书籍、论文、代码、优质网页）总量有限，多轮抓取后新增部分多为低质或重复内容 → 继续扩数据的边际收益快速下降，甚至因 data contamination（已学）与重复训练转负。四条应对路径：① **合成数据（synthetic data，已学）**——用强模型生成或改写语料，风险是 model collapse（已学）与多样性衰减；② **数据质量与配比（data mixture）**——相同 token 数下，精选与配比可带来数倍等效增益；③ **后训练与推理期算力**——投入从「预训练堆数据」转向 RLHF/RLVR 与 test-time compute（均已学）；④ **专有与多模态数据**——企业私有语料、视频、传感器、交互轨迹。为什么重要：① 它解释了 2024 年后「堆参数 + 堆数据」叙事为何让位于「后训练 + 推理期扩展」；② 竞争焦点从算力转向数据获取权（版权、授权、私有语料）；③ 投资含义：内容版权资产、垂直行业数据、以及能自造高质量经验的世界模型（本期）价值上升。须注意：data wall 是有争议的判断——多模态与合成数据可能大幅抬高上限，「墙」的位置取决于「什么算高质量数据」的定义。（接续 scaling law / synthetic data / data contamination / model collapse / world model）",
+      "gloss": "数据墙",
+      "example": "The lab hit the data wall earlier than expected, so most of its recent gains came from better data mixture and longer post-training rather than more tokens.",
+      "exampleCn": "该实验室比预期更早撞上数据墙，因此近期大部分提升来自更好的数据配比与更长的后训练，而不是更多 token。",
+      "memory": "**记忆锚点**：data wall = 「图书馆的书读完了」——把整个图书馆读一遍会变聪明，但读完再读十遍不会更聪明，只会把错的地方记得更牢。**为什么重要**：① 它解释了 2024 年后 AI 叙事的转向：从「更多数据」到「更好数据 + 更多推理算力」；② 它把竞争从算力转向数据所有权；③ 它直接支撑合成数据、世界模型、垂直数据三条投资主线。**关键权衡**：① 合成数据突破数量上限 vs 多样性衰减与自我强化偏差；② 精选高质量数据提升效率 vs 清洗标注成本高、规模受限；③ 转向推理期算力提升可靠性 vs 单位查询成本大幅上升。**实践要点**：① 别把「token 数」当能力代理，要看有效数据量（去重后、去污染后）；② 数据配比调整往往比换架构性价比更高；③ 合成数据必须混入真实数据并做多样性监控。**易混点**：data wall ≠ 没有数据（是高质量、未污染、可合法使用的新数据稀缺）；≠ 算力墙（那是供给与电力约束）；它是趋势判断而非物理定律，位置随「质量定义」与合成数据能力移动。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 4,
+      "word": "basis risk",
+      "issueNoLocal": 73,
+      "phonetic": "/ˈbeɪsɪs rɪsk/",
+      "pos": "n.",
+      "posRaw": "n.（相关：basis、hedge、futures、spot price、cross-hedge、basis convergence、delivery grade、location spread、hedge ratio、OTC swap、hedge accounting）",
+      "related": [
+        "basis",
+        "hedge",
+        "futures",
+        "spot price",
+        "cross-hedge",
+        "basis convergence",
+        "delivery grade",
+        "location spread",
+        "hedge ratio",
+        "OTC swap",
+        "hedge accounting"
+      ],
+      "meaning": "【金融】基差风险——套期保值无法完全消除的价格风险：被套保的现货（或资产）与用作对冲的衍生品，两者价格变动不同步，导致对冲后仍留有残余敞口。基差（basis）通常定义为现货价 − 期货价（实务中也常写作「被套保品价格 − 对冲工具价格」，引用时必须说明方向）。理论上到期时基差收敛至零（交割机制强制），但持仓期间基差持续波动，这个波动即 basis risk。五个来源：① **品种差异（cross-hedge）**——用相近但不同的品种对冲，如以铜期货对冲镀银铜浆料的铜成本，而浆料还含银、树脂与加工费；② **品质与规格差异**——期货合约是标准品，实物有牌号、纯度、粒度之分；③ **地点差异**——交割地不同于工厂所在地，运费与区域升贴水独立波动；④ **时间错配**——套保期限与实际采购/销售时点不匹配；⑤ **流动性差异**——非标品无对应期货，只能以替代品近似。为什么重要：① 它是「套保不是保险」的根本原因——套保消除方向风险，换来基差风险；② 对材料贸易尤关键：客户报价常为「金属价 + 加工费」，金属价可锁，加工费与品质溢价锁不住；③ 它是套保会计适用性与有效性测试（80%–125% 区间）的技术基础。管理手段：优化对冲比率（hedge ratio）、选取相关性最高的合约、缩短套保窗口、用场外掉期（OTC swap）定制条款、计提基差准备金。（接续 hedge / futures / basis point / contango / roll yield）",
+      "gloss": "基差风险",
+      "example": "They hedged the copper content perfectly but still lost money, because the basis between their alloy grade and the exchange contract widened by 400 yuan a tonne.",
+      "exampleCn": "他们把铜的成本对冲得完美无缺，却仍然亏钱，因为他们所用合金牌号与交易所合约之间的基差每吨走阔了 400 元。",
+      "memory": "**记忆锚点**：basis risk = 「拿羽绒服对冲寒潮」——大方向对了（天冷衣贵），但你手上是薄款、对手盘是厚款，两者涨幅不同，差价就是基差风险。**为什么重要**：① 它纠正「套保 = 消除风险」的误解：你只是把「方向风险」换成「基差风险」；② 材料贸易最典型：金属价能锁，加工费、牌号溢价、运费锁不住；③ 它决定套保有效性测试能否通过、财报能否使用套保会计。**关键权衡**：① 标准期货流动性好、成本低 vs 基差大、残余敞口高；② OTC 掉期可精确匹配规格 vs 对手方信用风险与流动性差；③ 提高对冲比率降低方向风险 vs 基差波动被放大。**实践要点**：① 先算历史基差波动率——若基差波动大于价格波动，套保反而增加风险；② 基差损益单独归因记录，别混进「交易能力」；③ 套保窗口尽量与实物流时间对齐，减少时间错配。**易混点**：basis risk ≠ 市场风险（方向风险）；≠ 信用风险（对手不履约）；basis 的正负号各行业习惯相反（现货−期货 或 期货−现货），引用时必须声明定义；contango / backwardation 描述曲线形状，basis risk 描述「你对冲不准」的程度——一个是结构，一个是误差。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    },
+    {
+      "no": 5,
+      "word": "backlog",
+      "issueNoLocal": 73,
+      "phonetic": "/ˈbæklɒɡ/",
+      "pos": "n.",
+      "posRaw": "n.（相关：book-to-bill、bookings、order intake、revenue recognition、backlog coverage、cancellable、lead time、capacity utilization、deferred revenue、double ordering、guidance、visibility）",
+      "related": [
+        "book-to-bill",
+        "bookings",
+        "order intake",
+        "revenue recognition",
+        "backlog coverage",
+        "cancellable",
+        "lead time",
+        "capacity utilization",
+        "deferred revenue",
+        "double ordering",
+        "guidance",
+        "visibility"
+      ],
+      "meaning": "【金融】在手订单／订单储备——已签订但尚未交付、尚未确认为收入的累计订单金额，是半导体设备、军工、工程承包、工业制造等行业最重要的「未来收入可见度」指标。三个必须分清的概念：① **backlog ≠ 收入**——它是合同承诺，需按交付进度或验收节点逐期转化；② **backlog ≠ bookings**——bookings 是当期新签订单（流量），backlog 是累计未交付余额（存量），近似关系为：期末 backlog ≈ 期初 backlog + 当期 bookings − 当期确认收入 − 取消订单；③ **book-to-bill（已学）** = 当期 bookings / 当期收入（或出货额），大于 1 表示订单增速快于交付，backlog 正在扩张。质量比数量更重要：① **可取消性**——可随时取消的订单（常见于消费电子与部分设备）在需求转弱时会「蒸发」，non-cancellable 才更可信；② **预付款比例**——有预收款支撑的 backlog 更硬；③ **覆盖年数（backlog / 年收入）**——过长可能是产能瓶颈而非需求旺盛；④ **客户集中度**——单一大客户占比过高意味着风险集中。为什么重要：① 它是周期股的景气度领先指标，设备类公司股价常先于收入反映 backlog 变化；② 它也是泡沫信号——AI 基建周期中订单激增与交付延迟并存时，需分辨真实需求与重复下单（double ordering）。（接续 book-to-bill / lead time / capacity utilization / guidance）",
+      "gloss": "在手订单／订单储备",
+      "example": "Backlog grew 42% year over year, but a third of it is cancellable and concentrated in two customers, so the headline number overstates visibility.",
+      "exampleCn": "在手订单同比增长 42%，但其中三分之一可随时取消、且集中在两个客户，因此这个表面数字高估了收入可见度。",
+      "memory": "**记忆锚点**：backlog = 「餐厅门口的等位名单」——名单长说明生意好（未来收入有保障），但客人等太久会走（订单取消），也可能只是厨房太慢（产能瓶颈）。**为什么重要**：① 它是周期行业最灵敏的景气领先指标，设备股常先动 backlog 再动收入；② 它把 book-to-bill（流量）、lead time（交期）、capacity utilization（产能）串成一条完整的产业链分析链；③ 它是识别「虚假繁荣」的关键——AI 基建热潮里，重复下单会让 backlog 虚高。**关键权衡**：① backlog 长提供收入可见度 vs 掩盖交付能力不足与取消风险；② 激进的订单确认口径美化当期收入 vs 透支未来；③ 高预付款订单质量好 vs 客户议价能力上升、后续可能流失。**实践要点**：① 必看「可取消比例」与「覆盖年数」，不看绝对额；② 与 book-to-bill、lead time 交叉验证；③ 关注转化节奏（conversion），以及是否出现「订单增、交付降」的剪刀差。**易混点**：backlog ≠ 收入（未交付不确认）；≠ bookings（存量 vs 流量）；≠ deferred revenue（已收款未确认，是会计科目，backlog 可能一分钱都未收到）；book-to-bill 是比率，backlog 是绝对额。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    }
+  ],
+  "summary": [
+    {
+      "no": "1",
+      "word": "instruction hierarchy",
+      "phonetic": "/ɪnˈstrʌkʃn ˈhaɪərɑːki/",
+      "domain": "AI",
+      "point": "系统 > 开发者 > 用户 > 外部内容的裁决顺序，注入防御的结构化解法"
+    },
+    {
+      "no": "2",
+      "word": "world model",
+      "phonetic": "/wɜːld ˈmɒdl/",
+      "domain": "AI",
+      "point": "在内部推演「动作→后果」，优化预测准确性而非画面逼真度"
+    },
+    {
+      "no": "3",
+      "word": "data wall",
+      "phonetic": "/ˈdeɪtə wɔːl/",
+      "domain": "AI",
+      "point": "高质量人类文本接近耗尽，迫使投入转向配比、后训练与推理期算力"
+    },
+    {
+      "no": "4",
+      "word": "basis risk",
+      "phonetic": "/ˈbeɪsɪs rɪsk/",
+      "domain": "金融",
+      "point": "套保消除方向风险、换来基差风险；金属价可锁，加工费锁不住"
+    },
+    {
+      "no": "5",
+      "word": "backlog",
+      "phonetic": "/ˈbæklɒɡ/",
+      "domain": "金融",
+      "point": "在手订单是存量而非收入，须看可取消比例与覆盖年数"
+    }
+  ],
+  "comparisons": [],
+  "progress": [
+    "本期：第 73 期，5 词",
+    "累计：**365 词**（219 AI + 146 金融）",
+    "归档格式：MD 词卡 + KAMI One-Pager PNG + Telegram 推送"
+  ]
+}
