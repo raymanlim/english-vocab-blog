@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-08",
+  "issueNo": 74,
+  "issueSpan": 1,
+  "issueLabel": "第 74 期",
+  "issueNoLabel": "74",
+  "theme": "算力的物理成本链（带宽 · 电力 · 单位成本） · 估值收口（终值 · 净债务桥）",
+  "themeRaw": "算力的物理成本链（带宽 · 电力 · 单位成本）+ 估值收口（终值 · 净债务桥）",
+  "note": "本期 5 词（3 AI + 2 金融），已与前 73 期 365 词去重",
+  "title": "每日英语 5 词 · 2026-12-08",
+  "counts": {
+    "ai": 3,
+    "finance": 2,
+    "both": 0,
+    "other": 0
+  },
+  "words": [
+    {
+      "no": 1,
+      "word": "high bandwidth memory (HBM)",
+      "issueNoLocal": 74,
+      "phonetic": "/ˌeɪtʃ biː ˈem/",
+      "pos": "n.",
+      "posRaw": "n.（相关：DRAM、memory bandwidth、memory-bound、stacking、through-silicon via (TSV)、interposer、CoWoS、pin speed、bandwidth per watt、inference throughput、wafer capacity、supply allocation）",
+      "related": [
+        "DRAM",
+        "memory bandwidth",
+        "memory-bound",
+        "stacking",
+        "through-silicon via (TSV)",
+        "interposer",
+        "CoWoS",
+        "pin speed",
+        "bandwidth per watt",
+        "inference throughput",
+        "wafer capacity",
+        "supply allocation"
+      ],
+      "meaning": "【AI】高带宽内存——把多层 DRAM 芯片垂直堆叠（TSV 硅通孔），并与 GPU／加速器封装在同一基板或中介层上，从而把内存带宽从 GDDR 的数百 GB/s 提升到数 TB/s 的存储技术。关键认知：它买的是「带宽」而不是「容量」——单封装容量受堆叠层数与封装面积限制。为什么它是 AI 的关键约束：大模型 decode 阶段是 memory-bound（已学），每生成一个 token 都要把相关权重读一遍，速度被带宽而非算力卡住，因此 HBM 的容量与带宽直接决定推理吞吐与单 token 成本（本期第 3 词）。产业链位置：DRAM 原厂（三星／SK 海力士／美光）→ 堆叠与 TSV → 先进封装（CoWoS／2.5D 中介层）→ 加速器模组。为什么是投资与产业焦点：① **供给刚性**——良率低、扩产周期 18–24 个月，需求爆发时价格弹性极大；② **晶圆挤占效应**——同等容量下 HBM 消耗的晶圆面积是普通 DRAM 的数倍，会挤压通用 DRAM 产能，推高整体存储价格；③ **单机价值量提升最快**的部件之一，也是 AI capex 中弹性最大的环节。对材料与封装侧的含义：堆叠层数上升 → 对中介层、基板、底部填充、散热界面材料的要求同步抬升。（接续 memory-bound / interconnect / arithmetic intensity）",
+      "gloss": "高带宽内存",
+      "example": "The accelerator's compute is no longer the bottleneck; HBM capacity per package decides how large a model you can serve on a single node.",
+      "exampleCn": "加速器的算力已不再是瓶颈；单封装内的 HBM 容量决定了一个节点上能服务多大的模型。",
+      "memory": "**记忆锚点**：HBM = 「把书架搬到书桌旁」——算得再快，取书慢也没用；它缩短的是「取书的距离」，不是「书架的容量」。**为什么重要**：① decode 是 memory-bound，带宽直接换算成 token 速度与成本；② 它是 AI 硬件里供给最刚、价格弹性最大的环节；③ 它挤占普通 DRAM 晶圆，是存储涨价的隐形推手。**关键权衡**：① 堆叠提升带宽 vs 良率下降、成本与功耗密度上升；② 容量受封装面积约束 vs 想上更大模型只能加卡或加节点；③ 提前锁定供给（预付款）vs 技术代际切换（HBM3E→HBM4）带来的存货减值风险。**实践要点**：① 看「每封装容量 + 带宽 + 供给分配」，不要只看 DRAM 总产能；② 关注晶圆挤占对通用 DRAM 价格的传导；③ 评估封装材料需求时，用「堆叠层数 × 出货量」而非仅出货量。**易混点**：HBM ≠ 大容量内存（容量是另一维度）；≠ GDDR（HBM 走超宽总线、低频率、低功耗）；≠ 片上缓存（cache 是 SRAM，HBM 是片外 DRAM）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 2,
+      "word": "power usage effectiveness (PUE)",
+      "issueNoLocal": 74,
+      "phonetic": "/ˌpiː juː ˈiː/",
+      "pos": "n.",
+      "posRaw": "n.（相关：data center、liquid cooling、direct-to-chip、immersion cooling、free cooling、rack power density、WUE、CUE、grid connection、capacity constraint、heat reuse、operating expense）",
+      "related": [
+        "data center",
+        "liquid cooling",
+        "direct-to-chip",
+        "immersion cooling",
+        "free cooling",
+        "rack power density",
+        "WUE",
+        "CUE",
+        "grid connection",
+        "capacity constraint",
+        "heat reuse",
+        "operating expense"
+      ],
+      "meaning": "【AI】电能利用效率——数据中心总耗电 ÷ IT 设备耗电，衡量「有多少电真正用于计算，多少损耗在制冷与配电」。刻度：1.0 为理论极限；传统企业机房 1.8–2.0；现代超大规模数据中心 1.1–1.2；液冷方案可逼近 1.05。为什么重要：① 它把「算力」还原为「电力」——AI 数据中心的约束正在从芯片转向电网接入与散热能力；② 电费是运营成本的第二大盘，PUE 直接进入 unit economics；③ 它是选址、环评与能耗指标审批的硬门槛，多地新建数据中心对 PUE 有明确上限。技术手段：冷板液冷／浸没式液冷、自然冷却（free cooling，靠气候选址）、高压直流供电、余热回收。**关键局限**：PUE 只衡量「用电效率」，不衡量「用了多少电」，更不衡量「算力是否被有效利用」——PUE 1.1 但 GPU 利用率 50% 的机房仍在浪费。因此实务中必须与利用率、WUE（水）、CUE（碳）并看。（接续 memory-bound / capacity utilization / unit economics）",
+      "gloss": "电能利用效率",
+      "example": "The new campus runs at a PUE of 1.12, but with rack power density above 100 kW the real constraint is the local grid connection, not the cooling design.",
+      "exampleCn": "新园区 PUE 为 1.12，但在单机柜功率密度超过 100 kW 的情况下，真正的约束是本地电网接入，而不是散热设计。",
+      "memory": "**记忆锚点**：PUE = 「餐厅的食材利用率」——进 100 斤菜只卖出 60 斤，剩下 40 斤是损耗；PUE 就是那个「总进料 ÷ 真正上桌」的比值。**为什么重要**：① AI 的瓶颈正从芯片转向电力与散热，PUE 是电费账单的除号；② 它决定同一批 GPU 在不同园区的成本差异；③ 它是能耗审批与选址的硬约束，直接限制算力扩张节奏。**关键权衡**：① 液冷降低 PUE vs 改造成本高、运维复杂度与漏水风险上升；② 选址冷凉地区省制冷费 vs 离用户与电网枢纽更远、传输与延迟成本上升；③ 高功率密度省土地与网络 vs 供电与散热边际成本陡增。**实践要点**：① PUE 必须与利用率同看——省电的机房若卡闲置，等于把浪费藏起来；② 单机柜功率密度比 PUE 更能反映工程难度；③ 别把 PUE 当环保指标用，它只讲效率不讲总量。**易混点**：PUE ≠ 总能耗（是比值，无量纲）；≠ WUE（水利用效率）；≠ 碳强度（CUE）；PUE 低不等于运营成本低——电价与利用率同样决定账单。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 3,
+      "word": "cost per token",
+      "issueNoLocal": 74,
+      "phonetic": "/kɒst pə ˈtəʊkən/",
+      "pos": "n.",
+      "posRaw": "n.（相关：inference cost、utilization、depreciation、continuous batching、prompt caching、model routing、speculative decoding、quantization、gross margin、price war、API pricing、token budget）",
+      "related": [
+        "inference cost",
+        "utilization",
+        "depreciation",
+        "continuous batching",
+        "prompt caching",
+        "model routing",
+        "speculative decoding",
+        "quantization",
+        "gross margin",
+        "price war",
+        "API pricing",
+        "token budget"
+      ],
+      "meaning": "【AI】单 token 成本——服务一次模型调用时，平均每处理或生成一个 token 所分摊的总成本，是推理经济学的核心计价单位。成本构成五项：① **硬件折旧**——GPU 与 HBM 按 3–5 年摊销；② **电力与机房**——含 PUE（本期第 2 词）折算；③ **利用率折算**——同一批卡，利用率 20% 与 60% 的单位成本相差三倍；④ **网络与调度开销**；⑤ **冗余与失败重试**。粗算式：单卡小时成本 ÷（3600 × 每秒 token 数 × 利用率）。为什么重要：① 它决定价格战的底线——API 定价可以短期低于成本换份额，但不可持续；② 它决定哪些应用在经济上成立：长上下文与 agent 多轮调用会把 token 数放大 10–100 倍，同样的单价下毛利可能归零；③ 它是判断「推理需求增长能否转化为利润」的关键：token 量涨而单价跌，收入可能不涨。下降路径：更强芯片与更高 HBM 带宽、continuous batching（已学）、prompt caching（已学）、蒸馏与小模型路由、speculative decoding（已学）、MoE 稀疏激活（已学）。**常见误读**：把 API 标价当作成本——标价含毛利与补贴；把训练成本摊进来——那是另一条曲线，混淆会算错业务边界。（接续 unit economics / memory-bound / throughput）",
+      "gloss": "单 token 成本",
+      "example": "Caching the system prompt cut cost per token by 40% on the support workload, because three quarters of the input was identical across calls.",
+      "exampleCn": "缓存系统提示词使客服负载的单 token 成本下降 40%，因为四分之三的输入在多次调用中完全相同。",
+      "memory": "**记忆锚点**：cost per token = 「每公里油耗」——车再好，堵在路上（利用率低）每公里成本照样高；分母里没有利用率，这个数字就是营销。**为什么重要**：① 它是 AI 应用毛利的天花板与价格战的底线；② agent 与长上下文会把 token 数放大一到两个数量级，商业模式可能因此反转；③ 它把芯片、电力、调度三件事统一到一个可比的数字上。**关键权衡**：① 小模型便宜 vs 需要路由与质量兜底，路由错一次的成本可能超过省下的钱；② 缓存省钱 vs 命中率依赖请求同质性；③ 量化与蒸馏降本 vs 质量损失在长尾任务上才暴露。**实践要点**：① 成本核算必须含利用率与失败重试；② 按业务线拆「输入 token / 输出 token」，两者成本差数倍；③ 定价时区分「边际成本」与「含研发摊销的全成本」。**易混点**：≠ API 价格（含毛利与补贴）；≠ 训练成本摊销；≠ 每请求成本（后者取决于请求长度分布，波动更大）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 4,
+      "word": "terminal value (TV)",
+      "issueNoLocal": 74,
+      "phonetic": "/ˈtɜːmɪnl ˈvæljuː/",
+      "pos": "n.",
+      "posRaw": "n.（相关：discounted cash flow (DCF)、perpetuity growth、exit multiple、WACC、sensitivity analysis、forecast horizon、reinvestment、fade rate、long-term growth、going concern、sum of the parts）",
+      "related": [
+        "discounted cash flow (DCF)",
+        "perpetuity growth",
+        "exit multiple",
+        "WACC",
+        "sensitivity analysis",
+        "forecast horizon",
+        "reinvestment",
+        "fade rate",
+        "long-term growth",
+        "going concern",
+        "sum of the parts"
+      ],
+      "meaning": "【金融】终值——DCF（已学）中，明确预测期（通常 5–10 年）之后所有现金流的现值合计。两种算法：① **永续增长法（Gordon）**：TV = FCF_n × (1 + g) ÷ (WACC − g)；② **退出倍数法**：TV = 末年 EBITDA 或 EBIT × 退出倍数。为什么它是估值的真正战场：① 典型 DCF 中终值常占总价值的 **60%–80%**，即「估值结论」主要由两个假设（g 与 WACC，或退出倍数）决定，而非前五年的经营预测；② 它是操纵最方便的地方——g 从 2.5% 调到 3.5%，或 WACC 降 50bp，估值可变动 15%–25%；③ 因此单点估值没有意义，必须配敏感性表或情景分析（已学）。四条纪律：① g 不得超过长期名义 GDP 增速（成熟企业 2%–3%）；② g 越接近 WACC，分母趋零、估值爆炸——这是模型的数学陷阱，不是公司价值；③ 退出倍数应与成熟同业一致，不能沿用高增长期的倍数；④ 终值占比过高（>85%）说明预测期太短或商业模式尚未稳定，应先解决「能不能活到永续」的问题。与 ROIC 的关系：只有 ROIC > WACC 时，再投资才创造价值——永续增长若伴随大量再投资，名义增长会虚增价值。（接续 discounted cash flow (DCF) / WACC / net present value (NPV) / scenario analysis）",
+      "gloss": "终值",
+      "example": "Terminal value accounted for 78% of the DCF output, so the analyst ran a sensitivity table on growth and WACC before publishing a target price.",
+      "exampleCn": "终值占 DCF 结果的 78%，因此分析师在发布目标价前对增长率与 WACC 做了敏感性表。",
+      "memory": "**记忆锚点**：TV = 「房子的残值」——算一栋楼值多少钱，不能只算未来五年租金，还得算五年后能卖多少；而卖价往往决定总价，所以你在给「五年后的假设」定价。**为什么重要**：① 60%–80% 的估值来自它，等于说估值的胜负手不在预测期；② 它对 g 与 WACC 极度敏感，是最容易做出「想要的结论」的地方；③ 它逼你回答一个真问题：这门生意能不能永续。**关键权衡**：① 永续增长法理论干净 vs 对两个假设过度敏感；② 退出倍数法贴近市场 vs 循环论证（用倍数估倍数）；③ 拉长预测期降低终值占比 vs 远期预测本身不可靠。**实践要点**：① g ≤ 长期名义 GDP，且需 ROIC > WACC 支撑；② 必做 g × WACC 二维敏感性表；③ 终值占比 >85% 时，先质疑预测期与商业模式，而非微调 g。**易混点**：TV ≠ 清算价值（那是资产残值，不是持续经营）；≠ 企业价值（EV，已学，TV 只是 EV 的一个组成部分）；永续增长法的 g 是自由现金流永续增速，不是收入增速，两者在再投资假设不同时会显著背离。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    },
+    {
+      "no": 5,
+      "word": "net debt",
+      "issueNoLocal": 74,
+      "phonetic": "/net det/",
+      "pos": "n.",
+      "posRaw": "n.（相关：enterprise value (EV)、market capitalization、gross debt、cash and equivalents、restricted cash、lease liabilities、convertible bond、net leverage、covenant、accretion / dilution、LBO、equity value）",
+      "related": [
+        "enterprise value (EV)",
+        "market capitalization",
+        "gross debt",
+        "cash and equivalents",
+        "restricted cash",
+        "lease liabilities",
+        "convertible bond",
+        "net leverage",
+        "covenant",
+        "accretion",
+        "dilution",
+        "LBO",
+        "equity value"
+      ],
+      "meaning": "【金融】净债务——有息负债减去现金及等价物（有时再减短期投资），衡量「扣掉手上现金后，公司真正欠多少」。计算：短期借款 + 长期借款 + 债券 + 租赁负债 − 现金及等价物（− 短期投资）。三个核心用途：① **EV 桥**：EV = 市值 + 净债务 + 少数股东权益 + 优先股 − 联营投资，因此股权价值 = EV − 净债务；② **杠杆指标**：净债务 / EBITDA（净杠杆），是信用评级与 covenant（已学）的核心口径；③ **并购与杠杆收购**：买方承接净债务，报价看 EV 而非市值。为什么重要：① 同一 EV/EBITDA 倍数下，净债务越高的公司股权价值越低——「看起来便宜」可能只是杠杆高；② 现金多不等于安全：受限资金、海外滞留现金、客户预付款都会让账面「净现金」失真；③ 净债务为负（净现金）时 EV < 市值，若口径不统一会算出荒谬结论。三个易错口径：经营租赁负债是否计入、可转债按面值还是按转股价、以及净杠杆用历史还是前瞻 EBITDA。（接续 enterprise value (EV) / market capitalization / covenant / leverage / dilution）",
+      "gloss": "净债务",
+      "example": "The company screens cheap on EV/EBITDA, but net debt is six times EBITDA and half the cash sits in a restricted account.",
+      "exampleCn": "按 EV/EBITDA 看这家公司很便宜，但净债务是 EBITDA 的六倍，且一半现金存于受限账户。",
+      "memory": "**记忆锚点**：net debt = 「房贷减存款」——你说自己有一套房，但先扣掉贷款才是净资产；只报房价，等于高估自己。**为什么重要**：① EV → 股权价值必须减净债务，这是估值链的最后一环；② 同一倍数下杠杆越高股权越不值钱，便宜常是杠杆的伪装；③ 净杠杆是评级、covenant 与再融资能力的共同刻度。**关键权衡**：① 持有现金提升安全垫 vs 拖累 ROIC 与 ROE；② 借债放大股东回报 vs 同时放大下行与再融资风险；③ 用净债务口径（公平反映现金）vs 用总债务口径（更保守，适合信用分析）。**实践要点**：① 必查受限现金与海外滞留现金，别把「用不了的钱」当净现金；② 统一租赁与可转债口径，跨公司比较前先对齐；③ 净杠杆注明是历史还是前瞻 EBITDA，两者在周期拐点处差异巨大。**易混点**：net debt ≠ 总负债（不含应付账款等无息负债）；≠ 净现金（符号相反）；EV ≠ 市值（差额正是净债务这一块）；净债务是存量，利息费用是流量。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    }
+  ],
+  "summary": [
+    {
+      "no": "1",
+      "word": "high bandwidth memory (HBM)",
+      "phonetic": "/ˌeɪtʃ biː ˈem/",
+      "domain": "AI",
+      "point": "买的是带宽不是容量；decode 受它限制，供给刚性且挤占通用 DRAM 晶圆"
+    },
+    {
+      "no": "2",
+      "word": "power usage effectiveness (PUE)",
+      "phonetic": "/ˌpiː juː ˈiː/",
+      "domain": "AI",
+      "point": "总耗电 ÷ IT 耗电，约束从芯片转向电网与散热；须与利用率同看"
+    },
+    {
+      "no": "3",
+      "word": "cost per token",
+      "phonetic": "/kɒst pə ˈtəʊkən/",
+      "domain": "AI",
+      "point": "分母必须含利用率；agent 与长上下文会把 token 数放大一到两个数量级"
+    },
+    {
+      "no": "4",
+      "word": "terminal value (TV)",
+      "phonetic": "/ˈtɜːmɪnl ˈvæljuː/",
+      "domain": "金融",
+      "point": "占 DCF 六到八成，胜负手在 g 与 WACC；g ≤ 长期名义 GDP"
+    },
+    {
+      "no": "5",
+      "word": "net debt",
+      "phonetic": "/net det/",
+      "domain": "金融",
+      "point": "股权价值 = EV − 净债务；便宜常是杠杆的伪装，须查受限现金"
+    }
+  ],
+  "comparisons": [],
+  "progress": [
+    "本期：第 74 期，5 词",
+    "累计：**370 词**（222 AI + 148 金融）",
+    "归档格式：MD 词卡 + KAMI One-Pager PNG + Telegram 推送"
+  ]
+}

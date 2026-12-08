@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-12-07T03:38:20.762Z",
+  "generatedAt": "2026-12-08T03:33:31.314Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 73,
-    "days": 72,
-    "words": 365,
-    "ai": 219,
-    "finance": 146,
+    "issues": 74,
+    "days": 73,
+    "words": 370,
+    "ai": 222,
+    "finance": 148,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-12-08",
+      "issueNo": 74,
+      "issueSpan": 1,
+      "issueLabel": "第 74 期",
+      "issueNoLabel": "74",
+      "theme": "算力的物理成本链（带宽 · 电力 · 单位成本） · 估值收口（终值 · 净债务桥）",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 73 期 365 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "high bandwidth memory (HBM)",
+        "power usage effectiveness (PUE)",
+        "cost per token",
+        "terminal value (TV)",
+        "net debt"
+      ]
+    },
     {
       "date": "2026-12-07",
       "issueNo": 73,
