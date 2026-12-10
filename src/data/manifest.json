@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-12-08T03:33:31.314Z",
+  "generatedAt": "2026-12-10T12:11:54.048Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 74,
-    "days": 73,
-    "words": 370,
-    "ai": 222,
-    "finance": 148,
+    "issues": 75,
+    "days": 74,
+    "words": 375,
+    "ai": 225,
+    "finance": 150,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-12-10",
+      "issueNo": 75,
+      "issueSpan": 1,
+      "issueLabel": "第 75 期",
+      "issueNoLabel": "75",
+      "theme": "Agent 交付的验收边界（能否操作 · 能撑多久 · 怎么量） · 债务与估值的口径（到期墙 · 盯市）",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 74 期 370 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "computer use",
+        "long-horizon task",
+        "pass@k",
+        "maturity wall",
+        "mark-to-market (MTM)"
+      ]
+    },
     {
       "date": "2026-12-08",
       "issueNo": 74,

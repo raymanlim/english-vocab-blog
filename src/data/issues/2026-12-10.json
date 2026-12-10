@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-10",
+  "issueNo": 75,
+  "issueSpan": 1,
+  "issueLabel": "第 75 期",
+  "issueNoLabel": "75",
+  "theme": "Agent 交付的验收边界（能否操作 · 能撑多久 · 怎么量） · 债务与估值的口径（到期墙 · 盯市）",
+  "themeRaw": "Agent 交付的验收边界（能否操作 · 能撑多久 · 怎么量）+ 债务与估值的口径（到期墙 · 盯市）",
+  "note": "本期 5 词（3 AI + 2 金融），已与前 74 期 370 词去重",
+  "title": "每日英语 5 词 · 2026-12-10",
+  "counts": {
+    "ai": 3,
+    "finance": 2,
+    "both": 0,
+    "other": 0
+  },
+  "words": [
+    {
+      "no": 1,
+      "word": "computer use",
+      "issueNoLocal": 75,
+      "phonetic": "/kəmˈpjuːtə juːs/",
+      "pos": "n.",
+      "posRaw": "n.（相关：GUI agent、screen parsing、action space、click / type / scroll、accessibility tree、screenshot grounding、sandboxed VM、human takeover、reliability、latency per step、audit trail）",
+      "related": [
+        "GUI agent",
+        "screen parsing",
+        "action space",
+        "click",
+        "type",
+        "scroll",
+        "accessibility tree",
+        "screenshot grounding",
+        "sandboxed VM",
+        "human takeover",
+        "reliability",
+        "latency per step",
+        "audit trail"
+      ],
+      "meaning": "【AI】计算机操作能力——让模型直接「看」屏幕（截图或可访问性树）、「动」鼠标键盘（点击、输入、滚动、快捷键），在没有 API 的软件上完成任务的能力形态。与 tool calling（已学）的区别：tool calling 走结构化接口，参数有 schema、返回有类型；computer use 走像素与坐标，输入是图像、输出是动作序列，本质上把「软件界面」当成唯一通用接口。为什么重要：① 它绕开「没有 API」这一最大落地障碍——大量企业软件（ERP、legacy 内部系统、桌面客户端）根本没有接口；② 它把 agent 的能力边界从「能调什么」改成「人能用鼠标做什么」，理论覆盖面等于全部软件；③ 它是当前可靠性最差的形态：单步准确率 95% 看似很高，但 20 步任务的端到端成功率只有 0.95²⁰ ≈ 36%——误差乘性累积。工程现实：① 必须跑在隔离虚拟机或专用容器，给最小权限账号；② 需要 human takeover（人接管）与审计日志，否则出错无法追溯；③ 优先用可访问性树、截图兜底，纯视觉方案延迟与 token 成本都更高。商业含义：它把 RPA（规则脚本）替换为「能理解界面语义的执行者」，但短期内更可能是 RPA + agent 混合，而非纯 agent 替代。（接续 tool calling / sandboxing / agent harness）",
+      "gloss": "计算机操作能力",
+      "example": "Computer use finally let the agent finish the invoice reconciliation inside a 2009-era ERP client that has no API at all.",
+      "exampleCn": "计算机操作能力终于让智能体在一个完全没有 API 的 2009 年老式 ERP 客户端里完成了发票对账。",
+      "memory": "**记忆锚点**：computer use = 「雇一个只会看屏幕的新人」——他什么软件都能上手，但你要为每一次误点买单，所以必须有人在旁边盯着（human takeover）。**为什么重要**：① 它把可自动化范围从「有 API 的系统」扩到「所有有界面的软件」；② 它是 agent 从 demo 走向生产的最短路径，也是最容易翻车的路径；③ 单步准确率的乘性衰减，是评估这类方案的第一道算术题。**关键权衡**：① 通用性极强 vs 稳定性极差（界面改版即失效）；② 截图方案覆盖广 vs 每步都要视觉推理，延迟与成本高；③ 可访问性树更稳 vs 老软件根本不提供。**实践要点**：① 先算端到端成功率 = 单步准确率 ^ 步数，再决定是否上线；② 关键节点设人工确认，不要全自动；③ 记录每步截图与动作，出事能回放。**易混点**：≠ tool calling（结构化接口 vs 像素坐标）；≠ RPA（规则脚本 vs 语义理解，但工程上常混用）；≠ 浏览器自动化（后者只是它的子集）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 2,
+      "word": "long-horizon task",
+      "issueNoLocal": 75,
+      "phonetic": "/ˌlɒŋ həˈraɪzn tɑːsk/",
+      "pos": "n.",
+      "posRaw": "n.（相关：task horizon、autonomy、subgoal、context compaction、agent memory、checkpoint、interruption、success rate、step budget、human oversight、compounding error、evaluation suite）",
+      "related": [
+        "task horizon",
+        "autonomy",
+        "subgoal",
+        "context compaction",
+        "agent memory",
+        "checkpoint",
+        "interruption",
+        "success rate",
+        "step budget",
+        "human oversight",
+        "compounding error",
+        "evaluation suite"
+      ],
+      "meaning": "【AI】长时程任务——需要数十到数百步、跨越多个子目标、耗时从数十分钟到数天才能完成的任务，是衡量 agent 自主性的核心维度。与「难题」的区别：难题考验单步推理深度（一道奥数题），长时程考验「不掉线」——记忆不丢、目标不漂移、错误能自纠、被中断能续上。为什么它是当前的分水岭：① 短任务（写一封邮件、查一个数字）已基本可用，长任务才是替代人力的真正门槛；② 失败模式完全不同：短任务错在「不会」，长任务错在「忘了」与「跑偏」——上下文溢出、子目标冲突、早期小错被后续步骤放大；③ 它把工程重心从 prompt 转到 harness（已学）：需要 checkpoint（已学）、context compaction（已学）、外部记忆、可恢复的执行状态。能力进展的量级感：有独立评测机构测算，模型可自主完成的任务时长约每 7 个月翻一倍（该测算对任务定义与成功率阈值高度敏感，属推断而非定论）。评估方法：不看单点 demo，看「给定步数预算下的端到端成功率」，并按任务时长分档（<10 分钟 / 1 小时 / 1 天）分别报告。（接续 context compaction / agent memory / checkpoint / orchestration）",
+      "gloss": "长时程任务",
+      "example": "Benchmarks that only test single-turn answers say little about long-horizon tasks, where the model must stay on goal across hundreds of steps.",
+      "exampleCn": "只测单轮回答的基准测试，对长时程任务几乎没有说明力——后者要求模型在数百步中始终不偏离目标。",
+      "memory": "**记忆锚点**：long-horizon = 「马拉松而不是百米」——短跑看爆发力，马拉松看补给、配速和别跑错路线；agent 的「补给」就是记忆与 checkpoint。**为什么重要**：① 它是「能否替代一段工作」而非「能否回答一个问题」的分界线；② 长任务的失败原因是记忆与目标漂移，不是智力；③ 它决定产品形态：短任务只能做 copilot，长任务才谈得上 autonomous。**关键权衡**：① 全自主省人力 vs 跑偏代价随时长上升；② 频繁 checkpoint 更安全 vs 拖慢速度、增加状态管理复杂度；③ 压缩上下文能续命 vs 压缩会丢细节，可能丢掉关键约束。**实践要点**：① 按时长分档评估，不要用一个总分掩盖长任务的崩塌；② 把任务切成可验证的子目标，每步有明确完成判据；③ 设计可中断可恢复，别让一次超时毁掉三小时工作。**易混点**：≠ 长上下文（容量是必要条件，不是能力）；≠ 复杂任务（复杂度在单步，时程在步数）；≠ 多轮对话（对话轮次不等于任务进度）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 3,
+      "word": "pass@k",
+      "issueNoLocal": 75,
+      "phonetic": "/pɑːs æt keɪ/",
+      "pos": "n.",
+      "posRaw": "n.（相关：sampling、temperature、unit test、functional correctness、n samples、unbiased estimator、pass@1、coverage、reliability、verifier、best-of-n、evaluation contamination）",
+      "related": [
+        "sampling",
+        "temperature",
+        "unit test",
+        "functional correctness",
+        "n samples",
+        "unbiased estimator",
+        "pass@1",
+        "coverage",
+        "reliability",
+        "verifier",
+        "best-of-n",
+        "evaluation contamination"
+      ],
+      "meaning": "【AI】k 次通过率——对同一道题独立采样 k 次，只要至少一次答对就算通过，衡量「给足尝试机会时的能力上限」。无偏估计式：pass@k = 1 − C(n−c, k) / C(n, k)，其中 n 为采样总数、c 为答对次数（n 通常远大于 k，如 n=200、k=1/10/100）。三个必须分清的口径：① **pass@1**——一次就对的概率，代表「直接可用性」，是产品成本与体验的真实刻度；② **pass@k（k 大）**——代表能力天花板，配上 verifier（已学）或单元测试筛选后可转化为实际产出（best-of-n）；③ **平均分**——开放式任务（写作、分析）用评分，与 pass@k 不可比。为什么重要：① 它是代码模型的标准指标，因为代码有客观判据（单元测试过不过）；② 它揭示一个常被营销掩盖的事实：pass@1 与 pass@100 常差 20–40 个百分点——「模型会做」和「模型能稳定做对」是两件事；③ 它决定工程架构：pass@1 低但 pass@k 高 → 值得上 best-of-n + 自动验证；两者都低 → 换模型或拆任务。常见误读：把 pass@k 当产品可用率（错，产品走 pass@1 或 best-of-n 后的有效成功率）；忽略采样温度（temperature 升高抬升 pass@k，同时压低 pass@1）。（接续 verifier / eval / self-consistency / temperature）",
+      "gloss": "k 次通过率",
+      "example": "The model scores 92% at pass@100 but only 61% at pass@1, so the team added a test-based verifier before letting it write production code.",
+      "exampleCn": "该模型 pass@100 达 92%，但 pass@1 仅 61%，因此团队在让它写生产代码前加了一道基于测试的验证器。",
+      "memory": "**记忆锚点**：pass@k = 「考试允许考 k 次、取最高分」——分数好看不代表一次就能过；老板付钱买的是第一次就对。**为什么重要**：① 它把「能力上限」与「可用性」拆成两个数，避免被最高分误导；② 两者的差距直接决定要不要上 best-of-n 与验证器；③ 只有具备客观判据的任务才配用 pass@k，开放式任务别硬套。**关键权衡**：① 提高 k 与温度 → 上限更高 vs 推理成本线性增长、延迟不可接受；② best-of-n + 验证器 → 有效成功率接近 pass@k vs 依赖可靠判据，判据错了全盘皆错；③ 报 pass@k 好看 vs 报 pass@1 诚实。**实践要点**：① 评估或采购时先问「报的是 pass@几」，再问 n 与温度；② 上线指标用 pass@1，或「best-of-n 后经人工抽检的有效成功率」；③ 有单元测试／可执行判据的场景，pass@k 才可信。**易混点**：≠ 准确率（accuracy 通常指单次判定）；≠ 覆盖率（coverage 是检索／测试概念）；≠ 平均分（rubric 评分，与通过与否不同）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 4,
+      "word": "maturity wall",
+      "issueNoLocal": 75,
+      "phonetic": "/məˈtjʊərəti wɔːl/",
+      "pos": "n.",
+      "posRaw": "n.（相关：refinancing risk、high-yield bond、leveraged loan、private credit、covenant、interest coverage、credit spread、rollover、amendment、distressed exchange、default rate、rate reset）",
+      "related": [
+        "refinancing risk",
+        "high-yield bond",
+        "leveraged loan",
+        "private credit",
+        "covenant",
+        "interest coverage",
+        "credit spread",
+        "rollover",
+        "amendment",
+        "distressed exchange",
+        "default rate",
+        "rate reset"
+      ],
+      "meaning": "【金融】债务到期墙——某一时间段内集中到期的债务规模，因形似一堵高墙而得名。为什么它是信用分析的第一张图：① 到期本身不致命，**再融资的价格**才致命——低利率时发的债，若在利率高位滚动（rollover），利息费用可能翻倍，直接击穿 interest coverage ratio（已学）；② 集中到期意味着议价权在债权人手里，弱资质发行人只能接受更高利率或更严 covenant（已学）；③ 它是违约的先行指标：违约很少因为「资不抵债」，多数因为「到期还不上、又借不到新钱」。当前语境（2024–2028）：疫情期间低利率发行的大量高收益债与杠杆贷款进入集中到期窗口，私募信贷（private credit）承接了相当一部分再融资需求，但定价更高、契约更紧。分析四步：① 拉出发行人未来 3–5 年到期表（按年度）；② 对照可用流动性（现金 + 未提取的循环授信）；③ 测算再融资后的利息覆盖倍数变化；④ 看 covenant 缓冲与资产抵押空间。与 AI 的接口：数据中心与算力基础设施扩张大量依赖项目债与 ABS，其到期结构若与折旧周期不匹配，会在 GPU 技术代际切换处暴露风险。（接续 interest coverage ratio / covenant / credit spread / net debt）",
+      "gloss": "债务到期墙",
+      "example": "The maturity wall is the real problem: 40% of the debt comes due in 2027, right when the coupons reset from 3% to 7%.",
+      "exampleCn": "真正的麻烦是到期墙：40% 的债务在 2027 年到期，而票息恰在此时从 3% 重置到 7%。",
+      "memory": "**记忆锚点**：maturity wall = 「一排人同时到期的房贷」——不是每个人都还不起，而是他们必须同时去借新钱，而那时利率已经翻倍。**为什么重要**：① 违约的触发器通常是「借不到新钱」，而非「资不抵债」；② 它把利率环境直接翻译成单个公司的现金流危机；③ 对高杠杆、低覆盖倍数的公司，到期表比利润表更能预测生死。**关键权衡**：① 提前再融资锁定利率 vs 支付溢价、放弃未来降息的好处；② 拉长久期缓解到期压力 vs 总利息成本上升；③ 转向私募信贷更快更灵活 vs 定价更高、契约更严、透明度更低。**实践要点**：① 先看「未来 3 年到期占比」与「现金 + 未提取授信」的覆盖比；② 用再融资后的利率测算利息覆盖倍数，不要拿当期低票息外推；③ 区分「有抵押可再融资」与「只能股权融资」两类发行人。**易混点**：≠ 债务总额（墙讲的是时间分布）；≠ 流动性危机（流动性是短期缺口，到期墙是结构性错配）；≠ 违约率（墙是原因，违约是结果）。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    },
+    {
+      "no": 5,
+      "word": "mark-to-market (MTM)",
+      "issueNoLocal": 75,
+      "phonetic": "/ˌmɑːk tə ˈmɑːkɪt/",
+      "pos": "n./v.",
+      "posRaw": "n./v.（相关：fair value、level 1 / 2 / 3、observable input、impairment、held-for-trading、held-to-maturity、illiquidity、forced sale、haircut、collateral、margin call、valuation reserve）",
+      "related": [
+        "fair value",
+        "level 1",
+        "2",
+        "3",
+        "observable input",
+        "impairment",
+        "held-for-trading",
+        "held-to-maturity",
+        "illiquidity",
+        "forced sale",
+        "haircut",
+        "collateral",
+        "margin call",
+        "valuation reserve"
+      ],
+      "meaning": "【金融】按市值计价（盯市）——以当前市场价格（或可观察的市场输入）重新计量资产与负债，并把变动计入当期损益或其他综合收益。对照概念：**按成本计价**（historical cost）只在减值时调整。三级公允价值层级（ASC 820 / IFRS 13）：① **Level 1**——活跃市场的相同资产报价（大盘股、国债），最可靠；② **Level 2**——可观察的间接输入（相似资产报价、收益率曲线、信用利差）；③ **Level 3**——不可观察输入，靠模型假设（私募股权、复杂结构化产品），主观性最大。为什么重要：① 它让账面净值随市场实时波动——利率上行立刻压低债券组合价值，即使发行人从未违约；② 它制造顺周期性：价格跌 → 抵押品缩水 → 追加保证金（margin call）→ 被迫卖出 → 价格再跌，这是 2008 与 2020 年 3 月流动性危机的共同机制；③ 它是判断「账面是否可信」的第一道筛子：Level 3 占比高的机构，净值本质上是模型输出。关键权衡：① 盯市提供及时透明 vs 在无流动性市场中引入「虚假精确」；② 成本计价平滑波动 vs 掩盖真实风险（2023 年硅谷银行的持有至到期组合正是此例）；③ 危机时可临时放宽（如 2008 年允许重分类），但这等于承认账面数字不可持续。与 AI 的接口：算力资产（GPU）折旧快、二手市场薄，估值高度依赖假设——若被纳入抵押品或基金净值，其「市值」更接近 Level 3。（接续 fair value / impairment / net present value (NPV) / NAV）",
+      "gloss": "按市值计价",
+      "example": "The fund marks its bond book to market every day, so a 100bp rise in yields shows up as an immediate hit to NAV even with zero defaults.",
+      "exampleCn": "该基金每日对债券组合盯市，因此收益率上行 100bp 会立刻反映为净值下跌，即便零违约。",
+      "memory": "**记忆锚点**：MTM = 「每天给房子重新估价」——房价涨你账面立刻变富，房价跌你立刻被银行要求补抵押；房子没变，数字变了。**为什么重要**：① 它把市场价格直接写进财务报表，波动不再被藏起来；② 顺周期性是系统性风险的放大器——跌价触发抛售，抛售再压价；③ Level 3 占比决定「账面净值」里有多少是模型幻觉。**关键权衡**：① 盯市透明及时 vs 流动性差时制造虚假精确与被迫抛售；② 成本计价平滑报表 vs 掩盖未实现亏损（SVB 案例）；③ 用模型估值覆盖非流动资产 vs 假设一旦反转，减值集中爆发。**实践要点**：① 先看三级资产占比与层级间迁移；② 追问「这个价格是成交价还是模型价」；③ 分析金融机构时，把未实现损失与资本充足率一起看。**易混点**：≠ 公允价值（fair value 是目标，MTM 是计量方式之一）；≠ 减值（impairment 是永久性下调，MTM 是可逆波动）；≠ 清算价值（forced sale 价格通常低于有序市场价）。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    }
+  ],
+  "summary": [
+    {
+      "no": "1",
+      "word": "computer use",
+      "phonetic": "/kəmˈpjuːtə juːs/",
+      "domain": "AI",
+      "point": "像素坐标代替 API；端到端成功率 = 单步准确率 ^ 步数，误差乘性累积"
+    },
+    {
+      "no": "2",
+      "word": "long-horizon task",
+      "phonetic": "/ˌlɒŋ həˈraɪzn tɑːsk/",
+      "domain": "AI",
+      "point": "失败在「忘了」与「跑偏」，不在智力；靠 checkpoint 与外部记忆续命"
+    },
+    {
+      "no": "3",
+      "word": "pass@k",
+      "phonetic": "/pɑːs æt keɪ/",
+      "domain": "AI",
+      "point": "pass@1 是可售性、pass@k 是天花板；两者差 20–40 点，决定要不要上验证器"
+    },
+    {
+      "no": "4",
+      "word": "maturity wall",
+      "phonetic": "/məˈtjʊərəti wɔːl/",
+      "domain": "金融",
+      "point": "违约多因借不到新钱而非资不抵债；致命的是再融资价格不是到期本身"
+    },
+    {
+      "no": "5",
+      "word": "mark-to-market (MTM)",
+      "phonetic": "/ˌmɑːk tə ˈmɑːkɪt/",
+      "domain": "金融",
+      "point": "顺周期放大器；Level 3 占比决定账面净值有多少是模型幻觉"
+    }
+  ],
+  "comparisons": [],
+  "progress": [
+    "本期：第 75 期，5 词",
+    "累计：**375 词**（225 AI + 150 金融）",
+    "归档格式：MD 词卡 + KAMI One-Pager PNG + Telegram 推送"
+  ]
+}
