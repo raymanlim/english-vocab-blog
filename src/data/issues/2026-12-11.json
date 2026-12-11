@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-11",
+  "issueNo": 76,
+  "issueSpan": 1,
+  "issueLabel": "第 76 期",
+  "issueNoLabel": "76",
+  "theme": "Agent 的运行骨架与开放权重（循环 · 权重 · 对齐代价） · 资金的价格与拥挤度（回购 · 空头持仓）",
+  "themeRaw": "Agent 的运行骨架与开放权重（循环 · 权重 · 对齐代价）+ 资金的价格与拥挤度（回购 · 空头持仓）",
+  "note": "本期 5 词（3 AI + 2 金融），已与前 75 期 375 词去重",
+  "title": "每日英语 5 词 · 2026-12-11",
+  "counts": {
+    "ai": 3,
+    "finance": 2,
+    "both": 0,
+    "other": 0
+  },
+  "words": [
+    {
+      "no": 1,
+      "word": "agent loop",
+      "issueNoLocal": 76,
+      "phonetic": "/ˈeɪdʒənt luːp/",
+      "pos": "n.",
+      "posRaw": "n.（相关：observe-think-act、planning、tool call、observation、termination condition、step budget、max turns、state、reflection、ReAct、harness、loop detection、trace）",
+      "related": [
+        "observe-think-act",
+        "planning",
+        "tool call",
+        "observation",
+        "termination condition",
+        "step budget",
+        "max turns",
+        "state",
+        "reflection",
+        "ReAct",
+        "harness",
+        "loop detection",
+        "trace"
+      ],
+      "meaning": "【AI】智能体循环——agent 运行的最小骨架：观察（observation / 当前状态）→ 决策（LLM 推理下一步）→ 行动（tool call 或输出）→ 把结果结构化写回上下文 → 再观察，直到满足终止条件。为什么它是 agent 与 chatbot 的结构分界线：① chatbot 一问一答，每轮由用户驱动；agent 在同一任务内自我驱动，循环次数由它自己决定；② 循环的每一圈都在消耗上下文与 token，因此「能跑几圈」同时是能力约束与成本约束；③ 绝大多数 agent 线上故障不是模型不会推理，而是循环设计缺陷——没有终止条件（死循环烧钱）、观察结果不回写（模型下一圈等于失忆）、错误不暴露（静默失败却报告成功）。工程要点：① 写死 max turns 与超时，不靠模型自觉；② 终止判据要显式（目标达成 / 预算耗尽 / 需人工接管）；③ 每步落 trace（已学）；④ 做重复动作检测——同一 tool 同一参数连续出现两次即视为卡死。与 ReAct（已学）的关系：ReAct 是循环的一种具体范式（Reason 与 Act 交替），agent loop 是更上位的结构概念。（接续 ReAct / agent harness / orchestration / trace）",
+      "gloss": "智能体循环",
+      "example": "A well-designed agent loop stops on three conditions—goal met, step budget exhausted, or a human decision required—so a bad run costs cents, not dollars.",
+      "exampleCn": "设计良好的智能体循环有三个终止条件——目标达成、步数预算耗尽、或需要人工决策——因此一次失败的运行只花几分钱，而不是几美元。",
+      "memory": "**记忆锚点**：agent loop = 「一个人反复做：看现场 → 想下一步 → 动手 → 再看结果」——循环本身不难，难在「什么时候停」。**为什么重要**：① 它是 agent 与 chatbot 的结构分界；② 每圈都烧上下文，圈数直接等于成本；③ 真实故障多在循环设计（不停、失忆、静默失败），不在模型智力。**关键权衡**：① 给足圈数 → 复杂任务能收敛 vs 死循环烧钱；② 每步都反思 → 质量更高 vs 延迟与 token 翻倍；③ 自动判定完成 → 省人力 vs 误判「已经做完」。**实践要点**：① 硬性写死 max turns 与超时；② 观察结果必须结构化回写，否则下一圈等于失忆；③ 监控重复动作与空转圈，作为主要告警项。**易混点**：≠ ReAct（ReAct 是循环的一种范式，不是循环本身）；≠ 多轮对话（轮次由用户驱动，循环由 agent 自驱动）；≠ workflow（workflow 路径预设，loop 在运行时决策）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 2,
+      "word": "open-weight model",
+      "issueNoLocal": 76,
+      "phonetic": "/ˌəʊpən weɪt ˈmɒdl/",
+      "pos": "n.",
+      "posRaw": "n.（相关：open-source、license、weights、checkpoint、permissive license、distillation clause、self-hosting、data residency、fine-tuning、total cost of ownership、vendor lock-in、downstream use）",
+      "related": [
+        "open-source",
+        "license",
+        "weights",
+        "checkpoint",
+        "permissive license",
+        "distillation clause",
+        "self-hosting",
+        "data residency",
+        "fine-tuning",
+        "total cost of ownership",
+        "vendor lock-in",
+        "downstream use"
+      ],
+      "meaning": "【AI】开放权重模型——模型参数（weights）可公开下载、可本地部署、可自行微调的模型。它与「开源」并非同义词：权重开放不等于训练数据、训练代码、数据管线开放，因此多数「开放权重」无法被独立复现。真正的分水岭在许可条款：宽松许可（可商用、可再分发）vs 带条款许可（用户数上限、禁止用输出训练竞品、需署名、按营收分级）。为什么它是战略级变量：① 它把模型从「按 token 计费的服务」变成「可一次性获得的资产」，成本结构由变动成本转为固定成本；② 数据不出域——金融、医疗、政务的合规硬约束常直接排除闭源 API，这不是价格问题而是可行性问题；③ 它削弱供应商锁定，但同时把运维、GPU、安全与合规责任一并转移给自己。总拥有成本（TCO）不能只比单价：自托管的隐性成本包括 GPU 折旧与闲置率、推理优化工程、版本升级与回归测试、监控与安全加固，以及「模型变差时无人可投诉」这一治理成本。战略含义：开放权重把竞争从「谁模型最强」推向「谁的推理成本最低、集成最深」，这也是蒸馏与量化在开放权重生态里格外重要的原因。（接续 fine-tuning / distillation / quantization / cost per token）",
+      "gloss": "开放权重模型",
+      "example": "They moved the document pipeline to an open-weight model not because it was smarter, but because the compliance team would not let client contracts leave the VPC.",
+      "exampleCn": "他们把文档流水线迁到开放权重模型，不是因为它更聪明，而是合规团队不允许客户合同离开私有网络。",
+      "memory": "**记忆锚点**：open-weight = 「买了台机床搬回自己厂房」——机器归你，电费、维修、师傅也都归你；API 则是「把活外包给隔壁工厂」。**为什么重要**：① 成本从变动（按 token）变固定（GPU + 运维），规模越大越划算；② 数据不出域，是很多行业唯一可行选项；③ 但责任也一起搬过来了。**关键权衡**：① 自主可控 vs 运维与安全自负；② 许可宽松可商用 vs 带条款许可可能限制规模化与竞品用途；③ 可深度微调贴合业务 vs 上游每次升级都要重做适配。**实践要点**：① 先读许可原文，重点看商用、再分发、输出用于训练三条；② TCO 必含 GPU 折旧、闲置率、工程人力，别只比每百万 token 单价；③ 高并发稳定场景自托管更划算，低频长尾场景 API 更省。**易混点**：≠ open-source（开源还要求数据与代码可复现）；≠ 免费（权重免费，算力不免费）；≠ 可商用（许可是独立变量，需单独确认）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 3,
+      "word": "alignment tax",
+      "issueNoLocal": 76,
+      "phonetic": "/əˈlaɪnmənt tæks/",
+      "pos": "n.",
+      "posRaw": "n.（相关：safety alignment、capability regression、refusal rate、over-refusal、helpfulness、RLHF、constitutional AI、red teaming、benchmark delta、jailbreak resistance、guardrail、trade-off）",
+      "related": [
+        "safety alignment",
+        "capability regression",
+        "refusal rate",
+        "over-refusal",
+        "helpfulness",
+        "RLHF",
+        "constitutional AI",
+        "red teaming",
+        "benchmark delta",
+        "jailbreak resistance",
+        "guardrail",
+        "trade-off"
+      ],
+      "meaning": "【AI】对齐税——为提升安全性、有用性与合规性（RLHF、拒答策略、内容过滤、系统提示约束）而付出的能力代价：部分任务准确率下降、回答变啰嗦或过度保守、创造性输出被削弱。两种典型表现：① **过度拒答**（over-refusal）——把正常请求误判为风险请求，用户感知为「模型变笨了」，这是最容易被误诊为能力退化的现象；② **能力回退**（capability regression）——数学、代码等有客观判据的基准出现可测量下降，通常 2–5 个百分点量级。为什么重要：① 它把「安全」从道德议题变成工程与经济议题——安全不是免费开关，而是有价格的取舍；② 它解释了「同一基座模型、不同厂商版本能力差异明显」的现象；③ 它决定产品定位：企业版通常愿意多付税（边界严、拒答率低但审慎），创作者版倾向少付税。降低对齐税的主流手段：① 更精细的对齐数据，明确区分「有害」与「敏感但合法」；② 分层策略——默认保守、按场景与用户权限放宽；③ 前置分类器路由，而不是让主模型对一切请求一刀切拒答。判断方法：不看宣传口径，看同一基座在拒答率与基准分数上的双向变化。（接续 alignment / RLHF / guardrail / red teaming）",
+      "gloss": "对齐税",
+      "example": "The alignment tax showed up as a 4-point drop on the math benchmark and a refusal rate that doubled on perfectly legitimate medical questions.",
+      "exampleCn": "对齐税表现为数学基准下降 4 分，以及在完全合法的医学问题上拒答率翻倍。",
+      "memory": "**记忆锚点**：alignment tax = 「给赛车装限速器」——更安全，但直道明显变慢；麻烦在于限速器有时在正常路段也踩刹车（过度拒答）。**为什么重要**：① 安全不是免费开关，是可量化的能力折价；② 它解释同基座不同版本的能力差异；③ 用户感知的「模型变笨」多数是对齐副作用，而非训练退步。**关键权衡**：① 严格拒答 → 合规风险低 vs 正常请求被误杀、体验崩塌；② 强约束系统提示 → 行为稳定 vs 创造性任务变平庸；③ 多层过滤叠加 → 拦截率高 vs 延迟与误判同时上升。**实践要点**：① 验收用「拒答率 + 基准分」双指标，只看一边必被误导；② 把「有害」与「敏感但合法」分开标注，别让分类器一刀切；③ 高风险场景前置分类器路由，别让主模型承担全部判断。**易混点**：≠ 幻觉（幻觉是编造，税是能力折价）；≠ 安全漏洞（那是对齐不足，税是对齐过度）；≠ 微调损失（微调损失是技术性遗忘，税是策略性取舍）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 4,
+      "word": "repo (repurchase agreement)",
+      "issueNoLocal": 76,
+      "phonetic": "/ˈriːpəʊ/（repurchase agreement: /ˌriːˈpɜːtʃəs əˈɡriːmənt/）",
+      "pos": "n.",
+      "posRaw": "n.（相关：collateral、haircut、overnight repo、term repo、SOFR、counterparty risk、rollover、reverse repo、securities lending、margin call、fire sale、tri-party）",
+      "related": [
+        "collateral",
+        "haircut",
+        "overnight repo",
+        "term repo",
+        "SOFR",
+        "counterparty risk",
+        "rollover",
+        "reverse repo",
+        "securities lending",
+        "margin call",
+        "fire sale",
+        "tri-party"
+      ],
+      "meaning": "【金融】回购协议——一方以证券作抵押向另一方短期借入现金，并约定未来以略高价格买回；本质是「有抵押的短期借款」，价差即隐含利率（repo rate）。市场结构：① 隔夜与期限回购；② 双边回购 vs 三方回购（清算机构居中，降低对手方风险但提高集中度）；③ 央行通过公开市场操作与常设回购便利（SRF）影响该利率，SOFR 即以国债回购成交为基础计算。为什么它是金融体系的「水管」：① 它是国债做市商的库存融资来源——没有回购，做市商无法持有存货，市场流动性立刻枯竭；② 它是杠杆的隐形来源——对冲基金用回购把久期放大数倍（基差交易），账面风险远高于表内杠杆所示；③ 它是危机的传导路径——2019 年 9 月与 2020 年 3 月都出现回购利率瞬间飙升、抵押品折价（haircut）扩大、资金一夜消失。三个关键变量：抵押品质量与 haircut、对手方信用、期限错配（借隔夜、买长期）。与 AI 的接口：算力与数据中心资产若被证券化并用于抵押融资，其折旧速度与二手市场厚度会直接决定这类融资的可用性与折价。（接续 liquidity / credit spread / margin call / mark-to-market (MTM)）",
+      "gloss": "回购协议",
+      "example": "When repo rates spiked overnight, the fund discovered its Treasury book was liquid in theory but unfinanceable in practice.",
+      "exampleCn": "隔夜回购利率飙升时，该基金才发现自己的国债组合理论上流动性很好，实际上却融不到钱。",
+      "memory": "**记忆锚点**：repo = 「当铺」——拿国债当抵押借现金，到期多还一点利息赎回；当铺一收紧折价（haircut），你手里的东西再多也换不到钱。**为什么重要**：① 它是做市商与杠杆资金的日常血液，回购一紧，全市场流动性立刻收紧；② 危机往往从回购利率跳升开始，而不是从股价下跌开始；③ 它把「抵押品质量」变成硬约束——同一张券，折价一变，融资能力就变。**关键权衡**：① 短期限融资便宜灵活 vs 每天要滚动续借（rollover risk）；② 高杠杆放大收益 vs 抵押品一跌就触发追保与抛售；③ 三方回购降低对手方风险 vs 集中度上升、系统性关联更强。**实践要点**：① 把 SOFR 与回购利差的异常跳升当作流动性预警；② 关注 haircut 变化，不只关注利率；③ 分析高杠杆策略时，把「能否持续滚动融资」列为第一风险。**易混点**：≠ 逆回购（reverse repo 是同一笔交易的反向方）；≠ 普通抵押贷款（期限更短、抵押品管理标准化、可交易）；≠ QE（QE 是资产购买，回购是抵押融资）。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    },
+    {
+      "no": 5,
+      "word": "short interest",
+      "issueNoLocal": 76,
+      "phonetic": "/ʃɔːt ˈɪntrəst/",
+      "pos": "n.",
+      "posRaw": "n.（相关：short interest ratio、days to cover、float、short squeeze、securities lending、borrow fee、naked short、crowded short、asymmetric payoff、settlement、disclosure lag）",
+      "related": [
+        "short interest ratio",
+        "days to cover",
+        "float",
+        "short squeeze",
+        "securities lending",
+        "borrow fee",
+        "naked short",
+        "crowded short",
+        "asymmetric payoff",
+        "settlement",
+        "disclosure lag"
+      ],
+      "meaning": "【金融】空头持仓／做空比例——市场上尚未平仓的卖空股数，常用两种口径表达：**占流通股比例**（% of float）与**回补天数**（days to cover = 空头股数 ÷ 日均成交量）。为什么它既是有用信号、又极易被误用：① 高做空比例意味着存在潜在买盘（空头最终必须买回），这是 short squeeze（已学）的燃料；② 但它也可能反映真实的会计、治理或需求问题——高做空不等于错杀；③ 数据有滞后（美股通常每半月披露一次），且可被期权、ETF、可转债对冲掩盖，单一指标不足以定论。可用的分析框架：① 看变化方向而非绝对值；② 看借券费率（borrow fee）——费率高说明券源紧、做空成本高、拥挤度高；③ 结合基本面事件（财报、审计师变更、监管调查）判断空头是「聪明钱」还是「跟风盘」；④ 用 days to cover 判断挤压烈度——回补天数越长，逼空越猛。风险提示：做空的最大损失理论无限，高做空比例的标的波动率极高，逆向抄底与顺势做空都可能被双向碾压。（接续 short squeeze / liquidity / volatility / market maker）",
+      "gloss": "空头持仓／做空比例",
+      "example": "Short interest sits at 28% of the float with nine days to cover, so any positive surprise can turn into a violent squeeze rather than a re-rating.",
+      "exampleCn": "空头持仓占流通股 28%、回补天数九天，因此任何正面意外都可能演变为剧烈逼空，而不是估值修复。",
+      "memory": "**记忆锚点**：short interest = 「多少人已经押了跌」——押的人越多，一旦涨起来他们要一起买回，涨得越猛；但押的人多，也可能因为他们看得更清楚。**为什么重要**：① 它是逼空行情的燃料计量；② 它同时是「聪明钱」与「跟风盘」的混合物，不能单向解读；③ 它是判断拥挤交易（crowded trade）最直接的可观测指标。**关键权衡**：① 高做空比例 → 潜在买盘大 vs 基本面风险可能真实存在；② 逆势做多高做空股 → 赔率高 vs 波动极大、易被震出；③ 顺势做空 → 趋势顺 vs 一旦逼空损失无上限。**实践要点**：① 看趋势与借券费率，不看单一绝对值；② 用 days to cover 判断挤压烈度；③ 先问「空头在赌什么」，再决定站哪一边；④ 数据有滞后，别当实时信号用。**易混点**：≠ 空头成交量（volume 是当日流量，short interest 是存量）；≠ 做空比例越高越该买（无因果）；≠ days to cover 是精确天数（用日均量估算，成交量放大即失真）。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    }
+  ],
+  "summary": [
+    {
+      "no": "1",
+      "word": "agent loop",
+      "phonetic": "/ˈeɪdʒənt luːp/",
+      "domain": "AI",
+      "point": "观察→决策→行动→回写；故障多在「不停 / 失忆 / 静默失败」，不在智力"
+    },
+    {
+      "no": "2",
+      "word": "open-weight model",
+      "phonetic": "/ˌəʊpən weɪt ˈmɒdl/",
+      "domain": "AI",
+      "point": "权重开放≠开源；成本从变动转固定，责任一并搬回自己"
+    },
+    {
+      "no": "3",
+      "word": "alignment tax",
+      "phonetic": "/əˈlaɪnmənt tæks/",
+      "domain": "AI",
+      "point": "安全是有价格的折价；拒答率与基准分必须双指标验收"
+    },
+    {
+      "no": "4",
+      "word": "repo (repurchase agreement)",
+      "phonetic": "/ˈriːpəʊ/",
+      "domain": "金融",
+      "point": "有抵押的短期借款；危机常从回购利率跳升与 haircut 扩大开始"
+    },
+    {
+      "no": "5",
+      "word": "short interest",
+      "phonetic": "/ʃɔːt ˈɪntrəst/",
+      "domain": "金融",
+      "point": "逼空燃料 + 拥挤度指标；看趋势与借券费率，不看绝对值"
+    }
+  ],
+  "comparisons": [],
+  "progress": [
+    "本期：第 76 期，5 词",
+    "累计：**380 词**（228 AI + 152 金融）",
+    "归档格式：MD 词卡 + KAMI One-Pager PNG + Telegram 推送"
+  ]
+}

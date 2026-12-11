@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-12-10T12:11:54.048Z",
+  "generatedAt": "2026-12-11T03:49:39.611Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 75,
-    "days": 74,
-    "words": 375,
-    "ai": 225,
-    "finance": 150,
+    "issues": 76,
+    "days": 75,
+    "words": 380,
+    "ai": 228,
+    "finance": 152,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-12-11",
+      "issueNo": 76,
+      "issueSpan": 1,
+      "issueLabel": "第 76 期",
+      "issueNoLabel": "76",
+      "theme": "Agent 的运行骨架与开放权重（循环 · 权重 · 对齐代价） · 资金的价格与拥挤度（回购 · 空头持仓）",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 75 期 375 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "agent loop",
+        "open-weight model",
+        "alignment tax",
+        "repo (repurchase agreement)",
+        "short interest"
+      ]
+    },
     {
       "date": "2026-12-10",
       "issueNo": 75,
