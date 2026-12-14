@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-12-11T03:49:39.611Z",
+  "generatedAt": "2026-12-14T03:54:57.351Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 76,
-    "days": 75,
-    "words": 380,
-    "ai": 228,
-    "finance": 152,
+    "issues": 77,
+    "days": 76,
+    "words": 385,
+    "ai": 231,
+    "finance": 154,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-12-14",
+      "issueNo": 77,
+      "issueSpan": 1,
+      "issueLabel": "第 77 期",
+      "issueNoLabel": "77",
+      "theme": "Agent 的训练单元与模型合成（轨迹 · 自博弈 · 权重合并） · 流动性的数量端与资金迁移（缩表 · 板块轮动）",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 76 期 380 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "trajectory",
+        "self-play",
+        "model merging",
+        "quantitative tightening (QT)",
+        "sector rotation"
+      ]
+    },
     {
       "date": "2026-12-11",
       "issueNo": 76,

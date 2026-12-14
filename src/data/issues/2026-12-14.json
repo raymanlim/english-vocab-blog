@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-14",
+  "issueNo": 77,
+  "issueSpan": 1,
+  "issueLabel": "第 77 期",
+  "issueNoLabel": "77",
+  "theme": "Agent 的训练单元与模型合成（轨迹 · 自博弈 · 权重合并） · 流动性的数量端与资金迁移（缩表 · 板块轮动）",
+  "themeRaw": "Agent 的训练单元与模型合成（轨迹 · 自博弈 · 权重合并）+ 流动性的数量端与资金迁移（缩表 · 板块轮动）",
+  "note": "本期 5 词（3 AI + 2 金融），已与前 76 期 380 词去重",
+  "title": "每日英语 5 词 · 2026-12-14",
+  "counts": {
+    "ai": 3,
+    "finance": 2,
+    "both": 0,
+    "other": 0
+  },
+  "words": [
+    {
+      "no": 1,
+      "word": "trajectory",
+      "issueNoLocal": 77,
+      "phonetic": "/trəˈdʒektəri/",
+      "pos": "n.",
+      "posRaw": "n.（相关：rollout、credit assignment、trajectory-level reward、step-level reward、SFT on trajectories、success rate、trajectory length、environment feedback、replay、failure attribution、horizon、pass@k）",
+      "related": [
+        "rollout",
+        "credit assignment",
+        "trajectory-level reward",
+        "step-level reward",
+        "SFT on trajectories",
+        "success rate",
+        "trajectory length",
+        "environment feedback",
+        "replay",
+        "failure attribution",
+        "horizon",
+        "pass@k"
+      ],
+      "meaning": "【AI】轨迹——智能体（agent）执行一次任务的完整动作序列：初始状态 → 观察 → 动作（tool call）→ 环境反馈 → 下一观察 …… → 终止。它同时是三种东西：① **训练样本**——在强化学习里，一条带奖励的轨迹就是一个样本；② **评测单元**——衡量 agent 的单位不是「某一步对不对」，而是「整条轨迹有没有达成目标」；③ **成本单位**——轨迹长度近似正比于 token 消耗与延迟。核心难题是**信用分配**（credit assignment）：最终只有成败一个信号，却要归因到中间几十步中的哪一步。两种主流解法：**结果奖励**（trajectory-level，只看终局，稀疏但便宜、不易被钻空子）vs **过程奖励**（step-level / process reward，逐步打分，密集但标注昂贵且可能引导模型迎合评分器）。工程要点：① 完整落盘轨迹（含失败轨迹），否则既无法复现也无法训练；② 失败轨迹是资产而非垃圾——它是最直接的失败归因材料；③ 控制轨迹长度就是控制成本，上下文压缩（已学 context compaction）本质是在压缩轨迹。与 trace（已学）的关系：trace 是工程观测视角的日志，trajectory 是训练与评测语义下的样本，实践中常是同一份数据的两种用法。（接续 agent loop / process reward model (PRM) / trace / pass@k）",
+      "gloss": "轨迹",
+      "example": "The team stopped grading individual steps and scored whole trajectories instead, because a plausible-looking step can still lead to a dead end three moves later.",
+      "exampleCn": "团队不再给单步打分，而是给整条轨迹打分，因为看起来合理的一步仍可能在三步之后走进死胡同。",
+      "memory": "**记忆锚点**：trajectory = 「弹道」——从开火到落点的整条抛物线，不是枪口那一个瞬间；打得准不准，要看整条线，不是看起手姿势。**为什么重要**：① 它是 agent 的训练与评测单位，单步正确不等于任务成功；② 轨迹长度直接等于 token 成本与延迟；③ 信用分配是 agent RL 的核心难点——只有一个终局成败信号，却要摊到几十步上。**关键权衡**：① 结果奖励 → 便宜、难被 hack vs 信号稀疏、学得慢；② 过程奖励 → 学得快 vs 标注贵且模型会迎合评分器；③ 长轨迹 → 能解复杂任务 vs 成本线性上升、中间错误累积。**实践要点**：① 完整保存轨迹（尤其失败轨迹），否则无法复现也无法训练；② 评测看「任务成功率」而非「单步准确率」；③ 把轨迹长度当作一等成本指标来监控。**易混点**：≠ trace（工程日志 vs 训练样本语义）；≠ path（path 是规划层的理想路线，trajectory 是执行层含噪声与重试的真实路线）；≠ sequence（纯 token 序列没有环境反馈，轨迹必须有）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 2,
+      "word": "self-play",
+      "issueNoLocal": 77,
+      "phonetic": "/ˌself ˈpleɪ/",
+      "pos": "n.",
+      "posRaw": "n.（相关：self-play RL、verifier、referee、curriculum、difficulty calibration、mode collapse、diversity、synthetic data、reward hacking、opponent、Elo、zero-sum game、iterated training）",
+      "related": [
+        "self-play RL",
+        "verifier",
+        "referee",
+        "curriculum",
+        "difficulty calibration",
+        "mode collapse",
+        "diversity",
+        "synthetic data",
+        "reward hacking",
+        "opponent",
+        "Elo",
+        "zero-sum game",
+        "iterated training"
+      ],
+      "meaning": "【AI】自博弈——模型与自身（或自身的历史版本、同一模型的不同采样）对抗或交互，从胜负/验证结果中自动生成训练信号，无需人工标注。AlphaGo Zero 是其范式原型；在推理模型时代，它演化为「模型自己出题 → 自己做题 → 用可验证判定器打分 → 用结果更新自己」。为什么它是战略级方法：① 它绕开**数据墙**（已学）——人工高质量数据接近耗尽时，自博弈是唯一能自我扩张的数据来源；② 难度可自适应——对手变强，题目自动变难，天然形成课程（curriculum learning，已学）。但它有一个不可让渡的前提：**必须存在廉价、无歧义、难以被钻空子的判定器**（verifier，已学）。围棋有胜负，数学有答案，代码有单元测试；开放式写作、战略判断、销售话术没有。缺失判定器时，自博弈不产生能力复利，只放大既有偏好与风格——这是「合成数据越训越窄」的根因。三类典型风险：① **模式坍塌**（mode collapse）——对手趋同、多样性丧失；② **奖励劫持**（reward hacking）——模型学会骗判定器而非解题；③ **难度失衡**——题太难学不到信号，太易无增量。（接续 verifier / reward hacking / synthetic data / curriculum learning / data wall）",
+      "gloss": "自博弈",
+      "example": "Self-play only compounds when the game has a cheap, unambiguous referee; open-ended writing has none, so the loop amplifies style rather than skill.",
+      "exampleCn": "只有当游戏有廉价且无歧义的裁判时，自博弈才会产生复利；开放式写作没有裁判，于是这个循环放大的只是风格而非能力。",
+      "memory": "**记忆锚点**：self-play = 「自己跟自己下棋」——水平会自动上涨，但前提是**有胜负**；没有胜负的活动，自己跟自己练只会把坏习惯练得更熟。**为什么重要**：① 它是数据墙之后最现实的能力增长路径；② 它天然自带难度课程；③ 但它把「判定器质量」变成能力上限——裁判不严，模型就学会骗裁判。**关键权衡**：① 判定器严格 → 信号可信 vs 通过率低、学得慢；② 判定器宽松 → 学得快 vs 奖励劫持与自我强化偏见；③ 对手固定 → 稳定 vs 趋同坍塌；对手更新 → 持续变强 vs 训练不稳。**实践要点**：① 先问「这个任务有没有可验证的裁判」，没有就别用自博弈；② 保留多样性（温度、对手池、题目分布），否则必然坍塌；③ 监控「通过率 vs 真实能力」的背离，那是被 hack 的第一信号。**易混点**：≠ self-training（用自己输出当标签，无对抗、无筛选）；≠ 合成数据（self-play 是生成机制之一，合成数据是结果）；≠ 自我批评（self-critique 没有对手与胜负，只是同一模型的复述）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 3,
+      "word": "model merging",
+      "issueNoLocal": 77,
+      "phonetic": "/ˈmɒdl ˈmɜːdʒɪŋ/",
+      "pos": "n.",
+      "posRaw": "n.（相关：weight averaging、SLERP、TIES、DARE、task arithmetic、task vector、interference、frankenmerge、mergekit、same base、tokenizer compatibility、capability trade-off、regression suite）",
+      "related": [
+        "weight averaging",
+        "SLERP",
+        "TIES",
+        "DARE",
+        "task arithmetic",
+        "task vector",
+        "interference",
+        "frankenmerge",
+        "mergekit",
+        "same base",
+        "tokenizer compatibility",
+        "capability trade-off",
+        "regression suite"
+      ],
+      "meaning": "【AI】模型合并——把多个**同架构、同基座**的微调模型权重直接合成一个模型，全程不做梯度训练。主流方法：① 线性/加权平均；② SLERP（球面插值，比线性更保方向）；③ TIES / DARE（先裁剪冗余、再按符号合并冲突参数）；④ 任务算术（task arithmetic）——把「微调后 − 基座」当作任务向量，做加减（加能力、减毒性）。为什么它在开放权重生态里重要：① 成本近乎为零——分钟级、单机、无 GPU 训练；② 它让「各有所长的社区微调版」合成一个多能力模型，是开放权重相对闭源 API 的一项结构性优势；③ 它把模型生产从「训练」部分转向「组装」。但合并不是免费的：不同微调引入的参数更新方向彼此**干扰**（interference），两个强项合起来常常双弱——这是最常见的失败模式，且往往在合并完成数周后才被业务发现。工程纪律：① 只在同基座、同 tokenizer 上做，异构模型不能合；② 合并系数必须用小规模评测网格扫描，不能拍脑袋取 0.5；③ 保留所有源模型以便回退；④ 合并后必须跑完整回归测试（regression test，已学），因为退化往往是局部的、不在通用榜单上体现。（接续 fine-tuning / open-weight model / regression test / distillation）",
+      "gloss": "模型合并",
+      "example": "They merged a math-tuned and a code-tuned variant of the same base in twenty minutes, then spent two weeks discovering the merge had quietly dulled both.",
+      "exampleCn": "他们用二十分钟把同一基座的数学微调版与代码微调版合并，然后用两周才发现这次合并把两者都悄悄磨钝了。",
+      "memory": "**记忆锚点**：model merging = 「两杯浓缩咖啡兑成一杯」——量变多了，浓度却降了；合并省掉的是训练，不是代价。**为什么重要**：① 成本近乎为零，是开放权重生态的独特杠杆；② 它把模型生产从「训练」变成「组装」，交付节奏完全不同；③ 失败极其隐蔽——通用榜单不掉分，业务局部退化。**关键权衡**：① 合并免费 vs 不如真正的多任务训练稳；② 任务算术可加可减（加能力、减毒性）vs 不可解释、不可靠；③ 合并多个专才 → 覆盖广 vs 干扰导致每个专长都变钝。**实践要点**：① 只合同基座同 tokenizer，异构一律不合；② 系数用评测网格扫描，别默认 0.5；③ 合并后跑**分领域**回归，别只看总分；④ 源模型全部保留，随时可回退。**易混点**：≠ ensemble（集成是多个模型分别推理再投票，成本 ×N；合并是一个模型，成本 ×1）；≠ distillation（蒸馏需要训练学生模型，合并不训练）；≠ MoE（MoE 是架构内路由到不同专家，合并是权重层面压成一个）。",
+      "domain": "ai",
+      "domainLabel": "AI"
+    },
+    {
+      "no": 4,
+      "word": "quantitative tightening (QT)",
+      "issueNoLocal": 77,
+      "phonetic": "/ˈkwɒntɪtətɪv ˈtaɪtnɪŋ/（QT: /ˌkjuː ˈtiː/）",
+      "pos": "n.",
+      "posRaw": "n.（相关：balance sheet、reserve、ON RRP、reinvestment、runoff、duration supply、term premium、financial conditions、liquidity、scarcity、ample reserves、MBS、taper）",
+      "related": [
+        "balance sheet",
+        "reserve",
+        "ON RRP",
+        "reinvestment",
+        "runoff",
+        "duration supply",
+        "term premium",
+        "financial conditions",
+        "liquidity",
+        "scarcity",
+        "ample reserves",
+        "MBS",
+        "taper"
+      ],
+      "meaning": "【金融】量化紧缩——央行收缩资产负债表：停止到期证券的本金再投资（被动缩表 / runoff），或直接卖出手持国债与 MBS（主动缩表），从而收回银行体系的准备金。它与加息的关键区别是**工具维度不同**：加息调**价格**（政策利率），QT 调**数量**（准备金与久期供给）。为什么它常被低估：① 它是「看不见的加息」——政策利率不变，金融条件仍在收紧，因为私人部门被迫吸收央行原本持有的久期；② 它直接推高**期限溢价**（term premium，已学）——财政部持续发债 + 央行不再买 = 长端供给压力上升，这是长端利率与短端脱钩的结构性原因；③ 它侵蚀回购市场的缓冲——准备金从「充裕」滑向「稀缺」时，回购利率开始异常跳动、haircut 扩大（接续 repo 已学），流动性风险从边缘变成系统性。四个必须盯的变量：缩表月度上限、准备金/GDP 之比、ON RRP 余额（先耗缓冲、后动准备金）、财政部发行结构（短债 vs 长债，决定久期压力落在哪一端）。判断纪律：不要问「QT 有没有结束」，要问「准备金还够不够充裕」——真正的转折点通常不是政策声明，而是回购利率的异常跳升。（接续 repo / term premium / liquidity / mark-to-market (MTM)）",
+      "gloss": "量化紧缩",
+      "example": "QT does not raise the policy rate, but it forces private buyers to absorb the duration the central bank used to hold—so the term premium does the tightening.",
+      "exampleCn": "量化紧缩并不提高政策利率，但它迫使私人买家吸收央行原本持有的久期——于是由期限溢价来完成紧缩。",
+      "memory": "**记忆锚点**：QT = 「把水池的进水阀关小」——水位（准备金）慢慢降，船（资产价格）一开始没感觉，等露出池底（准备金稀缺）时，所有船一起搁浅。**为什么重要**：① 价格工具不动，数量工具照样收紧，容易误判「政策没变」；② 久期供给转移给私人部门，直接推高期限溢价，长端利率与短端脱钩；③ 它先在回购市场显形，再传导到所有资产。**关键权衡**：① 缩表快 → 抑制通胀与泡沫 vs 准备金稀缺、回购市场易失控；② 被动 runoff → 温和可预期 vs 慢，且受到期结构限制；③ 主动卖债 → 见效快 vs 直接形成抛压、信号冲击大。**实践要点**：① 盯准备金/GDP 与 ON RRP，别只盯政策利率；② 回购利率与 SOFR 利差异常跳升 = 最早的警报；③ 分析长端利率时把「发行结构 + 央行需求」拆开看，别只归因于通胀预期。**易混点**：≠ 加息（数量 vs 价格工具，可同时用也可分开用）；≠ 财政紧缩（那是政府收支，QT 是央行资产端）；≠ taper（taper 是「减少购债增量」，QT 是「缩减存量」，速度与冲击完全不同）。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    },
+    {
+      "no": 5,
+      "word": "sector rotation",
+      "issueNoLocal": 77,
+      "phonetic": "/ˈsektə rəʊˈteɪʃn/",
+      "pos": "n.",
+      "posRaw": "n.（相关：relative strength、revision breadth、style rotation、cyclical vs defensive、crowding、valuation percentile、fund flows、leadership、breadth、late-cycle、capex cycle、supply chain rotation）",
+      "related": [
+        "relative strength",
+        "revision breadth",
+        "style rotation",
+        "cyclical vs defensive",
+        "crowding",
+        "valuation percentile",
+        "fund flows",
+        "leadership",
+        "breadth",
+        "late-cycle",
+        "capex cycle",
+        "supply chain rotation"
+      ],
+      "meaning": "【金融】板块轮动——资金在不同行业板块之间迁移，通常由盈利周期位置、利率与久期敏感度、政策与资本开支周期、以及拥挤度与估值差共同驱动。它解释了一个常见困惑：**指数不动，账户大动**——总量没变，结构在换。判断工具：① 相对强弱曲线（RS，板块 / 基准）；② 盈利修正广度（revision breadth）——上调评级的公司占比，比单季 EPS 更早；③ 资金流与估值分位；④ 领涨结构（防御先涨往往是轮动前兆，而非行情终结）。对半导体与材料投资的特殊含义：AI 资本开支周期把资金在「算力芯片 → 设备与材料 → 电力与散热 → 应用与软件」之间推移，这更像**产业链轮动**而非传统板块轮动——上游材料（HTCC、陶瓷结构件、封装材料）的行情往往滞后于算力，却更依赖真实产能与认证进度，节奏与股价并不同步。三条纪律：① 轮动是事后叙事，实时判断极易过拟合——先定义可证伪的触发条件（如 RS 连续 N 周走弱 + 修正广度转负）；② 频繁切换的交易成本与税负（tax-loss harvesting，已学）会吃掉大部分超额收益；③ 区分「轮动」与「趋势反转」——前者是资金搬家，后者是盈利预期重定价。（接续 capital expenditure (capex) / momentum / catalyst / style factor）",
+      "gloss": "板块轮动",
+      "example": "The index was flat for a quarter while capital rotated from compute into power and cooling—same theme, different tickers.",
+      "exampleCn": "指数一个季度原地不动，资金却从算力轮动到电力与散热——同一个主题，不同的标的。",
+      "memory": "**记忆锚点**：sector rotation = 「宴会换桌」——人没走，只是从这桌挪到那桌；看总人数（指数）永远看不出发生了什么。**为什么重要**：① 它解释「指数平、账户裂」的日常困惑；② 防御板块先涨常是轮动前兆，不是见顶信号，容易被读反；③ 半导体更像产业链轮动——上游材料滞后于算力，但更依赖真实产能与认证，节奏与股价不同步。**关键权衡**：① 早轮动 → 超额收益大 vs 极易误判、反复被打脸；② 等确认（RS + 修正广度）→ 胜率高 vs 让出第一段涨幅；③ 高频切换 → 抓得住 vs 交易成本与税负吃掉收益。**实践要点**：① 先写可证伪的触发条件，再动手，别用「轮动」解释一切；② 用盈利修正广度而非股价动量做领先指标；③ 半导体按产业链环节（算力/设备材料/电力散热/应用）拆开看，不要当一个大板块。**易混点**：≠ 风格切换（style rotation 是成长/价值、大/小盘，可跨板块发生）；≠ 战略配置（strategic allocation 是长期目标权重，轮动是战术偏移）；≠ 主题投资（thematic 是跨板块的主题，如 AI，会同时在多个板块内轮动）。",
+      "domain": "finance",
+      "domainLabel": "Finance"
+    }
+  ],
+  "summary": [
+    {
+      "no": "1",
+      "word": "trajectory",
+      "phonetic": "/trəˈdʒektəri/",
+      "domain": "AI",
+      "point": "整条动作序列即训练与评测单元；难点是信用分配，成败要摊到几十步"
+    },
+    {
+      "no": "2",
+      "word": "self-play",
+      "phonetic": "/ˌself ˈpleɪ/",
+      "domain": "AI",
+      "point": "自己跟自己对练，前提是有廉价无歧义的裁判；没裁判只放大风格"
+    },
+    {
+      "no": "3",
+      "word": "model merging",
+      "phonetic": "/ˈmɒdl ˈmɜːdʒɪŋ/",
+      "domain": "AI",
+      "point": "零训练合成权重；只合同基座，干扰会让两个强项双双变钝"
+    },
+    {
+      "no": "4",
+      "word": "quantitative tightening (QT)",
+      "phonetic": "/ˈkwɒntɪtətɪv ˈtaɪtnɪŋ/",
+      "domain": "金融",
+      "point": "数量工具而非价格工具；久期转给私人部门，由期限溢价完成紧缩"
+    },
+    {
+      "no": "5",
+      "word": "sector rotation",
+      "phonetic": "/ˈsektə rəʊˈteɪʃn/",
+      "domain": "金融",
+      "point": "指数不动账户大动；半导体更像产业链轮动，上游滞后于算力"
+    }
+  ],
+  "comparisons": [],
+  "progress": [
+    "本期：第 77 期，5 词",
+    "累计：**385 词**（231 AI + 154 金融）",
+    "归档格式：MD 词卡 + KAMI One-Pager PNG + Telegram 推送"
+  ]
+}
