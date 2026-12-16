@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-12-15T03:36:12.951Z",
+  "generatedAt": "2026-12-16T03:34:16.377Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 78,
-    "days": 77,
-    "words": 390,
-    "ai": 234,
-    "finance": 156,
+    "issues": 79,
+    "days": 78,
+    "words": 395,
+    "ai": 237,
+    "finance": 158,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-12-16",
+      "issueNo": 79,
+      "issueSpan": 1,
+      "issueLabel": "第 79 期",
+      "issueNoLabel": "79",
+      "theme": "RL 采样、特征拆解与推理调度（采样轨迹 · 稀疏自编码器 · 分块预填充） · 含权债定价与信用分层（期权调整利差 · 分层档）",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 78 期 390 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "rollout",
+        "sparse autoencoder (SAE)",
+        "chunked prefill",
+        "option-adjusted spread (OAS)",
+        "tranche"
+      ]
+    },
     {
       "date": "2026-12-15",
       "issueNo": 78,
