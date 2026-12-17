@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-12-16T03:34:16.377Z",
+  "generatedAt": "2026-12-17T10:10:17.629Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 79,
-    "days": 78,
-    "words": 395,
-    "ai": 237,
-    "finance": 158,
+    "issues": 80,
+    "days": 79,
+    "words": 400,
+    "ai": 240,
+    "finance": 160,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-12-17",
+      "issueNo": 80,
+      "issueSpan": 1,
+      "issueLabel": "第 80 期",
+      "issueNoLabel": "80",
+      "theme": "后训练、多模态与上下文按需加载（后训练 · 视觉语言模型 · 渐进式披露） · 期货期限结构与公司分拆（现货溢价 · 分拆上市）",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 79 期 395 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "post-training",
+        "vision-language model (VLM)",
+        "progressive disclosure",
+        "backwardation",
+        "spin-off"
+      ]
+    },
     {
       "date": "2026-12-16",
       "issueNo": 79,
