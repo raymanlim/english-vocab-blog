@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-12-17T10:10:17.629Z",
+  "generatedAt": "2026-12-18T03:37:11.050Z",
   "source": "pinghe/english words",
   "totals": {
-    "issues": 80,
-    "days": 79,
-    "words": 400,
-    "ai": 240,
-    "finance": 160,
+    "issues": 81,
+    "days": 80,
+    "words": 405,
+    "ai": 243,
+    "finance": 162,
     "both": 0,
     "other": 0
   },
   "issues": [
+    {
+      "date": "2026-12-18",
+      "issueNo": 81,
+      "issueSpan": 1,
+      "issueLabel": "第 81 期",
+      "issueNoLabel": "81",
+      "theme": "推理搜索、对齐采样与检索增强（思维树 · 拒绝采样 · 假设文档嵌入） · 估值陷阱与期权跨式策略（价值陷阱 · 跨式组合）",
+      "note": "本期 5 词（3 AI + 2 金融），已与前 80 期 400 词去重",
+      "wordCount": 5,
+      "counts": {
+        "ai": 3,
+        "finance": 2,
+        "both": 0,
+        "other": 0
+      },
+      "words": [
+        "tree of thoughts (ToT)",
+        "rejection sampling",
+        "hypothetical document embedding (HyDE)",
+        "value trap",
+        "straddle"
+      ]
+    },
     {
       "date": "2026-12-17",
       "issueNo": 80,
