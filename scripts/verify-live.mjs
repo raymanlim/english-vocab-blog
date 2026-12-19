@@ -1,3 +1,9 @@
+/*
+[INPUT]: 依赖 playwright-core 与线上站点 URL
+[OUTPUT]: 输出线上功能校验结果
+[POS]: 在 scripts 中执行线上内容校验
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+*/
 /**
  * verify-live.mjs — 线上发布校验
  * 用真实浏览器渲染线上页面，确认内容正确、无横向溢出。

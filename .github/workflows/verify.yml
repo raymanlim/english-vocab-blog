@@ -31,6 +31,10 @@ jobs:
       - name: Install
         run: npm ci
 
+      # Agent Harness：五门禁（行数 / L2 同构 / 固定标记 / L3 头 / 风格旧债）
+      - name: Harness gate
+        run: npm run check:harness
+
       # 类型检查：纯 tsc --noEmit，零副作用
       - name: Typecheck
         run: npm run typecheck

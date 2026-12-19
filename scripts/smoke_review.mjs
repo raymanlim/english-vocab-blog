@@ -1,3 +1,9 @@
+/*
+[INPUT]: 依赖 playwright-core 与站点 URL
+[OUTPUT]: 输出复习页冒烟测试结果
+[POS]: 在 scripts 中验证复习页交互
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+*/
 /**
  * smoke_review.mjs —— 间隔重复（复习本）功能冒烟
  *

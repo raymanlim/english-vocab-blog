@@ -1,3 +1,9 @@
+/*
+[INPUT]: 依赖 React DOM、App 组件、全局样式与站点初始化模块
+[OUTPUT]: 挂载 React 根节点并启动站点初始化
+[POS]: 在 src 根目录作为浏览器入口的唯一启动点
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+*/
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';

@@ -1,3 +1,9 @@
+/*
+[INPUT]: 依赖 React 或浏览器标准 API，依赖 src/data 的站点数据
+[OUTPUT]: 导出 speak 模块的共享函数与类型
+[POS]: 在 src/lib 中提供与页面无关的基础能力
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+*/
 // speak.ts — 单词与例句的英文语音（Web Speech API，零依赖）
 //
 // 设计要点：

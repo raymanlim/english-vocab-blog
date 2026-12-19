@@ -1,3 +1,9 @@
+/*
+[INPUT]: 依赖 Obsidian 单词 Markdown 源目录与 node:fs
+[OUTPUT]: 输出 src/data 下的 JSON 数据
+[POS]: 在 scripts 中作为内容真源到站点数据的唯一同步入口
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+*/
 #!/usr/bin/env node
 /**
  * sync.mjs — 把 Obsidian 英语单词 Markdown 目录同步为站点数据。

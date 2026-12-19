@@ -1,3 +1,9 @@
+/*
+[INPUT]: 依赖 React 与 src/lib 的共享状态、路由或文案能力
+[OUTPUT]: 导出 SiteControls 组件，提供可复用 UI 片段
+[POS]: 在 src/components 中提供跨页面复用的 React 组件
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+*/
 /**
  * SiteControls — 顶部右侧的「语言 + 外观」切换器。
  *

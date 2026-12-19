@@ -1,3 +1,9 @@
+/*
+[INPUT]: 依赖 playwright-core 与站点 URL
+[OUTPUT]: 输出多宽度布局审计结果与截图
+[POS]: 在 scripts 中执行响应式布局验收
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+*/
 /**
  * audit.mjs — 多宽度布局审计
  * 检查每个路由在每个断点下是否出现横向溢出，并输出关键截图。

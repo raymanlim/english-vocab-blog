@@ -13,6 +13,8 @@
     "verify": "npm run typecheck && npm run build:ci",
     "preview": "vite preview --port 4173",
     "audit": "node scripts/audit.mjs",
+    "check:harness": "node harness/scripts/check-all.js",
+    "baseline:harness": "node harness/scripts/write-baseline.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

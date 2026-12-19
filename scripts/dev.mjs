@@ -1,3 +1,9 @@
+/*
+[INPUT]: 依赖 node:child_process、sync.mjs 与 Vite
+[OUTPUT]: 启动内容监听与开发服务器
+[POS]: 在 scripts 中提供本地开发编排
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+*/
 #!/usr/bin/env node
 /**
  * dev.mjs — 开发模式启动器

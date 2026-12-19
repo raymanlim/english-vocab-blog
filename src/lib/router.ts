@@ -1,3 +1,9 @@
+/*
+[INPUT]: 依赖 React 或浏览器标准 API，依赖 src/data 的站点数据
+[OUTPUT]: 导出 router 模块的共享函数与类型
+[POS]: 在 src/lib 中提供与页面无关的基础能力
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+*/
 import { useEffect, useState } from 'react';
 import type { MouseEvent } from 'react';
 
